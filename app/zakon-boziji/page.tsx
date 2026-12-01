@@ -138,6 +138,58 @@ const contentScreens = Array.from({ length: 10 }, (_, index) => ({
   aspectClassName: "aspect-[3/4]",
 }));
 
+function TextBlocks({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <div className="space-y-6">
+      {blocks.map((block, index) => {
+        if (block.type === "heading") {
+          return (
+            <h2
+              key={`${block.text}-${index}`}
+              className="pt-6 text-center font-serif text-3xl text-[#6B1A1A]"
+            >
+              {block.text}
+            </h2>
+          );
+        }
+
+        if (block.type === "blockquote") {
+          return (
+            <blockquote
+              key={`blockquote-${index}`}
+              className="border-l-4 border-[#C9A84C] bg-[#F5EDD8] px-6 py-5 font-serif text-lg italic leading-relaxed text-[#6B1A1A]"
+            >
+              {block.text}
+            </blockquote>
+          );
+        }
+
+        if (block.type === "list") {
+          return (
+            <ol
+              key={`list-${index}`}
+              className="space-y-3 pl-6 text-base leading-relaxed text-[#4A3C2A]"
+            >
+              {block.items.map((item, itemIndex) => (
+                <li key={`${itemIndex}-${item}`}>{item}</li>
+              ))}
+            </ol>
+          );
+        }
+
+        return (
+          <p
+            key={`${index}-${block.text.slice(0, 24)}`}
+            className="text-base leading-relaxed text-[#4A3C2A]"
+          >
+            {block.text}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 const bookDownloadUrl =
   "https://drive.google.com/file/d/12wae6wNEgAWZ-Lclf5CSs3ZZbsDXHvbl/view?usp=sharing";
 
@@ -146,6 +198,14 @@ export default async function ZakonBozijiPage() {
   const [titleBlock, ...restBlocks] = blocks;
   const titleText =
     titleBlock && "text" in titleBlock ? titleBlock.text : "Закон Божији";
+  const headingIndex = restBlocks.findIndex((block) => block.type === "heading");
+  const introBlocks =
+    headingIndex === -1 ? restBlocks : restBlocks.slice(0, headingIndex);
+  const headingBlock = headingIndex === -1 ? undefined : restBlocks[headingIndex];
+  const prefaceHeading =
+    headingBlock && headingBlock.type === "heading" ? headingBlock : undefined;
+  const prefaceBlocks =
+    headingIndex === -1 ? [] : restBlocks.slice(headingIndex + 1);
 
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -184,59 +244,27 @@ export default async function ZakonBozijiPage() {
             </span>
             <h2 className="font-serif text-4xl text-[#6B1A1A]">Предговор</h2>
           </div>
-          <div className="space-y-6">
-            {restBlocks.map((block, index) => {
-              if (block.type === "heading") {
-                return (
-                  <h2
-                    key={`${block.text}-${index}`}
-                    className="pt-6 text-center font-serif text-3xl text-[#6B1A1A]"
-                  >
-                    {block.text}
-                  </h2>
-                );
-              }
-
-              if (block.type === "blockquote") {
-                return (
-                  <blockquote
-                    key={`blockquote-${index}`}
-                    className="border-l-4 border-[#C9A84C] bg-[#F5EDD8] px-6 py-5 font-serif text-lg italic leading-relaxed text-[#6B1A1A]"
-                  >
-                    {block.text}
-                  </blockquote>
-                );
-              }
-
-              if (block.type === "list") {
-                return (
-                  <ol
-                    key={`list-${index}`}
-                    className="space-y-3 pl-6 text-base leading-relaxed text-[#4A3C2A]"
-                  >
-                    {block.items.map((item, itemIndex) => (
-                      <li key={`${itemIndex}-${item}`}>{item}</li>
-                    ))}
-                  </ol>
-                );
-              }
-
-              return (
-                <p
-                  key={`${index}-${block.text.slice(0, 24)}`}
-                  className="text-base leading-relaxed text-[#4A3C2A]"
-                >
-                  {block.text}
-                </p>
-              );
-            })}
-          </div>
+          <TextBlocks blocks={introBlocks} />
         </section>
+
+        {prefaceHeading && (
+          <section className="border-b border-[#6B1A1A]/15 py-16">
+            <div className="mb-8 flex items-baseline gap-4">
+              <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">
+                II
+              </span>
+              <h2 className="font-serif text-4xl text-[#6B1A1A]">
+                {prefaceHeading.text}
+              </h2>
+            </div>
+            <TextBlocks blocks={prefaceBlocks} />
+          </section>
+        )}
 
         <section className="border-b border-[#6B1A1A]/15 py-16">
           <div className="mb-8 flex items-baseline gap-4">
             <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">
-              II
+              {prefaceHeading ? "III" : "II"}
             </span>
             <h2 className="font-serif text-4xl text-[#6B1A1A]">Садржај</h2>
           </div>
@@ -249,7 +277,7 @@ export default async function ZakonBozijiPage() {
         <section className="border-b border-[#6B1A1A]/15 py-16">
           <div className="mb-8 flex items-baseline gap-4">
             <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">
-              III
+              {prefaceHeading ? "IV" : "III"}
             </span>
             <h2 className="font-serif text-4xl text-[#6B1A1A]">Галерија</h2>
           </div>
