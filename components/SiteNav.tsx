@@ -22,31 +22,35 @@ export default function SiteNav() {
   const isHome = pathname === "/";
   const homeHref = isHome ? "#pocetna" : "/";
 
+  const logo = (
+    <>
+      <Image
+        src="/Грб_СПЦ.png"
+        alt="Грб Српске православне цркве на сајту Манастира Кувеждин"
+        title="Грб Српске православне цркве"
+        width={56}
+        height={56}
+        fetchPriority="high"
+        className="h-10 w-auto object-contain sm:h-14"
+      />
+      <div className="border-l border-[#C9A84C]/30 py-1.5 pl-3 sm:py-2">
+        <p className="text-xs leading-tight tracking-[0.15em] text-[#F5EDD8] uppercase">
+          Српска Православна Црква
+        </p>
+        <p className="mt-0.5 text-[10px] tracking-wider text-[#C9A84C] uppercase">
+          Епархија Сремска
+        </p>
+      </div>
+    </>
+  );
+
   return (
     <>
       <nav className="sticky top-0 z-40 border-b border-[#C9A84C]/20 bg-[#4A0E0E]">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between sm:h-20">
-            {/* Logo */}
-            <a href={homeHref} className="flex items-center gap-3">
-              <Image
-                src="/Грб_СПЦ.png"
-                alt="Грб Српске православне цркве на сајту Манастира Кувеждин"
-                title="Грб Српске православне цркве"
-                width={56}
-                height={56}
-                fetchPriority="high"
-                className="h-10 w-auto object-contain sm:h-14"
-              />
-              <div className="border-l border-[#C9A84C]/30 py-1.5 pl-3 sm:py-2">
-                <p className="text-xs leading-tight tracking-[0.15em] text-[#F5EDD8] uppercase">
-                  Српска Православна Црква
-                </p>
-                <p className="mt-0.5 text-[10px] tracking-wider text-[#C9A84C] uppercase">
-                  Епархија Сремска
-                </p>
-              </div>
-            </a>
+            {/* Logo (not linked) */}
+            <div className="flex items-center gap-3">{logo}</div>
 
             {/* Desktop nav */}
             <div className="hidden items-center gap-4 lg:flex">

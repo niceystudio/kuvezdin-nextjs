@@ -1,18 +1,20 @@
 export default function RussianOrthodoxCross({ size = 48 }: { size?: number }) {
+  // Drawn on a 234 x 380 grid; `size` sets the height, width follows the proportions.
   return (
     <svg
-      width={size}
+      width={(size * 234) / 380}
       height={size}
-      viewBox="0 0 48 48"
-      fill="none"
+      viewBox="0 0 234 380"
+      fill="#C9A84C"
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
     >
-      <path d="M24 4L24 44" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round" />
-      <path d="M16 10L32 10" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round" />
-      <path d="M12 22L36 22" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round" />
-      <path d="M16 38L32 34" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="24" cy="22" r="1.5" fill="#C9A84C" />
-      <circle cx="24" cy="10" r="1.5" fill="#C9A84C" />
+      {/* Vertical beam */}
+      <rect x="108" y="0" width="30" height="380" />
+      {/* Crossbar */}
+      <rect x="15" y="90" width="217" height="32" />
+      {/* Slanted footrest */}
+      <polygon points="48,228 200,290 198,324 45,262" />
     </svg>
   );
 }

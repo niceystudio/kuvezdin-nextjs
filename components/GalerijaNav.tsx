@@ -22,7 +22,7 @@ export default function GalerijaNav() {
       <nav className="sticky top-0 z-40 border-b border-[#C9A84C]/20 bg-[#4A0E0E]">
         <div className="container mx-auto px-6">
           <div className="flex h-20 items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <Image
                 src="/spc-logo.svg"
                 alt="Грб Српске православне цркве на сајту Манастира Кувеждин"
@@ -38,7 +38,7 @@ export default function GalerijaNav() {
                   Епархија Сремска
                 </p>
               </div>
-            </Link>
+            </div>
 
             {/* Desktop nav */}
             <div className="hidden items-center gap-4 lg:flex">
@@ -87,11 +87,7 @@ export default function GalerijaNav() {
         <div className="fixed inset-0 z-50 flex flex-col bg-[#2C0808]">
           {/* Header row */}
           <div className="flex h-20 items-center justify-between border-b border-[#C9A84C]/20 px-6">
-            <Link
-              href="/"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-3"
-            >
+            <div className="flex items-center gap-3">
               <Image
                 src="/spc-logo.svg"
                 alt="Грб Српске православне цркве на сајту Манастира Кувеждин"
@@ -107,7 +103,7 @@ export default function GalerijaNav() {
                   Епархија Сремска
                 </p>
               </div>
-            </Link>
+            </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
