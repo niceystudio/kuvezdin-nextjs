@@ -95,6 +95,10 @@ export default function IspovesPage() {
 
         {/* II. О митарствима */}
         <section className="pb-16 border-b border-[#6B1A1A]/15" id="mitarstva-uvod">
+          <div className="flex items-baseline gap-4 mb-8 mt-12">
+            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">II</span>
+            <h2 className="text-4xl text-[#6B1A1A] font-serif">О митарствима</h2>
+          </div>
           <ZoomableImage
             src="/ispovest-hero.jpg"
             alt="Света тајна исповести у Манастиру Кувеждин"
@@ -102,15 +106,11 @@ export default function IspovesPage() {
             mobileOnly
             modalWidth={1600}
             modalHeight={900}
-            className="relative mb-10 mt-12 aspect-[21/9] overflow-hidden md:cursor-default"
+            className="relative mb-10 aspect-[21/9] overflow-hidden md:cursor-default"
             imageClassName="object-contain"
           >
             <span className="sr-only">Увећај фотографију</span>
           </ZoomableImage>
-          <div className="flex items-baseline gap-4 mb-8">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">II</span>
-            <h2 className="text-4xl text-[#6B1A1A] font-serif">О митарствима</h2>
-          </div>
 
           <div className="space-y-5 mb-10">
             <p className="text-base text-[#4A3C2A] leading-relaxed">
