@@ -32,7 +32,7 @@ export default function RootLayout({
     <html lang="sr" className={monahOCS.variable}>
       <head>
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-F9KQPZY3L3"
+          src="https://www.googletagmanager.com/gtag/js?id=G-Y8Y58RTDL4"
           strategy="beforeInteractive"
         />
         <Script id="google-analytics" strategy="beforeInteractive">
@@ -40,7 +40,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-F9KQPZY3L3');
+            gtag('config', 'G-Y8Y58RTDL4');
           `}
         </Script>
       </head>
