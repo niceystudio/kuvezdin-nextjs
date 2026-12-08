@@ -34,36 +34,36 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A] p-6">
-              <p className="text-[10px] text-[#6B5C4C] tracking-wider uppercase mb-4">Радним данима</p>
+              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Радним данима</p>
               <div className="space-y-3">
                 <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-sm text-[#4A3C2A]">Света Литургија</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">6:00</span>
+                  <span className="text-base text-[#4A3C2A]">Света Литургија</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">6:00</span>
                 </div>
                 <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-sm text-[#4A3C2A]">Јелеосвећење - Молитва за здравље</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">9:30</span>
+                  <span className="text-base text-[#4A3C2A]">Јелеосвећење - Молитва за здравље</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">9:30</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="text-sm text-[#4A3C2A]">Вечерња служба</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">16:45</span>
+                  <span className="text-base text-[#4A3C2A]">Вечерња служба</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">16:45</span>
                 </div>
               </div>
             </div>
             <div className="bg-[#FBF7EE] border border-[#C9A84C]/30 border-t-4 border-t-[#C9A84C] p-6">
-              <p className="text-[10px] text-[#6B5C4C] tracking-wider uppercase mb-4">Недељом и празницима (црвено слово)</p>
+              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Недељом и празницима (црвено слово)</p>
               <div className="space-y-3">
                 <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-sm text-[#4A3C2A]">Света Литургија</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">9:00</span>
+                  <span className="text-base text-[#4A3C2A]">Света Литургија</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">9:00</span>
                 </div>
                 <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-sm text-[#4A3C2A]">Јелеосвећења нема</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">-</span>
+                  <span className="text-base text-[#4A3C2A]">Јелеосвећења нема</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">-</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="text-sm text-[#4A3C2A]">Вечерња служба</span>
-                  <span className="text-xl text-[#6B1A1A] font-serif">16:45</span>
+                  <span className="text-base text-[#4A3C2A]">Вечерња служба</span>
+                  <span className="text-2xl text-[#6B1A1A] font-serif">16:45</span>
                 </div>
               </div>
             </div>

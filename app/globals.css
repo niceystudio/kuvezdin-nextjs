@@ -5,6 +5,17 @@
 /* text-primary, bg-gold, border-surface, text-on-dark, etc.                    */
 
 @theme {
+  /* Fonts: EB Garamond for all reading text and times */
+  --font-sans:  var(--font-book), Georgia, serif;
+  --font-serif: var(--font-book), Georgia, serif;
+
+  /* EB Garamond has a small x-height: each step is one pixel larger than the default */
+  --text-xs:   0.8125rem;
+  --text-sm:   0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg:   1.1875rem;
+  --text-xl:   1.3125rem;
+
   /* Accent */
   --color-gold:           #C9A84C;  /* CTAs, ornaments, active states */
   --color-gold-hover:     #E8C96A;  /* Gold hover */
@@ -49,6 +60,13 @@ h1 {
   font-family: var(--font-nav), serif;
   font-stretch: 75%;
   font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Small uppercase labels and buttons: Noto Serif, crisp at small sizes ──── */
+.uppercase, .btn-primary, .btn-primary-sm, .btn-secondary, .eyebrow, .eyebrow-muted {
+  font-family: var(--font-nav), serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -315,6 +333,7 @@ h1 {
     background-color: var(--background);
     color: var(--foreground);
     overflow-x: hidden;
+    font-size: 1.0625rem;
   }
   html {
     font-size: var(--font-size);

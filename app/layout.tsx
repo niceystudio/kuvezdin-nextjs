@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Noto_Serif } from "next/font/google";
+import { EB_Garamond, Noto_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Agentation } from "agentation";
@@ -9,6 +9,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 const monahOCS = localFont({
   src: "./fonts/MonahOCS.otf",
   variable: "--font-monahocs",
+});
+
+const bookSerif = EB_Garamond({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-book",
+  display: "swap",
 });
 
 const navSerif = Noto_Serif({
@@ -38,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sr" className={`${monahOCS.variable} ${navSerif.variable}`}>
+    <html lang="sr" className={`${monahOCS.variable} ${bookSerif.variable} ${navSerif.variable}`}>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Y8Y58RTDL4"
