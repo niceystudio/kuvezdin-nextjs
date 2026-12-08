@@ -75,7 +75,7 @@ export default function SiteNav() {
               <ButtonLink
                 href="/zaduzbinarstvo"
                 variant="primary"
-                className="xl:ml-2"
+                className="font-nav text-[14px]! xl:ml-2 xl:text-base!"
               >
                 Задужбинарство
               </ButtonLink>
@@ -137,7 +137,7 @@ export default function SiteNav() {
                 href="/zaduzbinarstvo"
                 variant="primary"
                 fullWidth
-                className="mt-4"
+                className="font-nav mt-4 text-base!"
                 onClick={() => setOpen(false)}
               >
                 Задужбинарство
