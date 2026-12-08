@@ -33,8 +33,8 @@ export default function SiteNav() {
         className="h-10 w-auto object-contain sm:h-14"
       />
       <div className="whitespace-nowrap text-[#F5EDD8]">
-        <p className="font-serif text-base sm:text-lg lg:max-xl:text-base">Манастир Кувеждин</p>
-        <p className="mt-1 text-[9px] tracking-wider text-[#C9A84C] uppercase sm:text-[10px]">
+        <p className="font-serif text-base leading-tight sm:text-lg sm:leading-tight lg:max-xl:text-base">Манастир Кувеждин</p>
+        <p className="mt-0.5 text-[9px] tracking-wider text-[#C9A84C] uppercase sm:text-[10px]">
           Српска Православна Црква
           <span className="lg:max-xl:hidden"> · </span>
           <span className="lg:max-xl:block">Епархија Сремска</span>
@@ -62,7 +62,7 @@ export default function SiteNav() {
                     {i > 0 && <div className="h-3 w-px bg-[#C9A84C]/30" />}
                     <a
                       href={item.href}
-                      className={`font-nav whitespace-nowrap text-[14px] tracking-wide uppercase transition-colors xl:text-base ${
+                      className={`font-nav whitespace-nowrap text-[15px] tracking-normal transition-colors xl:text-[17px] ${
                         isActive ? "text-[#C9A84C]" : "text-white/90 hover:text-[#C9A84C]"
                       }`}
                     >
@@ -124,7 +124,7 @@ export default function SiteNav() {
                   <a
                     key={item.href}
                     href={item.href}
-                    className={`font-nav block px-4 py-3 text-base tracking-wide uppercase transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
+                    className={`font-nav block px-4 py-3 text-lg tracking-normal transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
                       isActive ? "text-[#C9A84C]" : "text-white/90"
                     }`}
                     onClick={() => setOpen(false)}
