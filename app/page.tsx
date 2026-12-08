@@ -105,7 +105,7 @@ export default function Home() {
           <div className="mb-6">
             <h3 className="text-xl text-[#6B1A1A] font-serif mb-3">Ко може да присуствује?</h3>
             <p className="text-base text-[#4A3C2A] leading-relaxed mb-3">
-              Православно крштене особе <span className="text-[#6B1A1A] font-semibold">са крстом око врата</span>, које посте <span className="text-[#6B1A1A] font-semibold">сва четири поста</span> у току године: Васкршњи, Петровски, Великогоспојински и Божићни пост, као и <span className="text-[#6B1A1A] font-semibold">среду и петак</span> у свим недељама у току године (изузетак су тзв. трапаве недеље).
+              Православно крштене особе <span className="text-[#6B1A1A] font-semibold">са крстом око врата</span>, које посте <span className="text-[#6B1A1A] font-semibold">сва четири поста</span> у току године: Васкршњи, Петровски, Великогоспојински и Божићни пост, као и <span className="text-[#6B1A1A] font-semibold">среду и петак</span> у свим недељама у току године (изузетак су тзв. трапаве седмице).
             </p>
             <p className="text-base text-[#4A3C2A] leading-relaxed">
               Они који не посте могу присуствовати, али ће бити помазивани тек после периода од 40 дана у ком су постили у складу са календаром СПЦ.
@@ -154,7 +154,7 @@ export default function Home() {
               </li>
               <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed">
                 <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                У периоду од Великог четвртка до понедељка после Томине седмице
+                У периоду од Великог четвртка до понедељка после Томине недеље
               </li>
             </ul>
           </div>
