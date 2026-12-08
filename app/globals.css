@@ -39,6 +39,15 @@ h1 {
 @media (min-width: 768px)  { h1 { font-size: 4.5rem; } } /* text-7xl */
 @media (min-width: 1024px) { h1 { font-size: 6rem;   } } /* text-8xl */
 
+/* ── Navigation font: condensed serif ───────────────────────────────────────── */
+.font-nav {
+  font-family: var(--font-nav), serif;
+  font-stretch: 75%;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* ── Component Classes ──────────────────────────────────────────────────────── */
 /* Use these class names instead of repeating Tailwind utility combinations.     */
 /* Tailwind utilities added on the element still override these (layer order).   */

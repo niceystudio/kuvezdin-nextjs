@@ -114,7 +114,7 @@ export default async function ZaduzbinarstvoPage() {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-5xl px-6 py-16">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
         <section className="border-b border-[#6B1A1A]/15 pb-16">
           <div className="mx-auto max-w-4xl space-y-4 text-center">
             <p className="font-serif text-2xl leading-10 text-[#6B1A1A]">

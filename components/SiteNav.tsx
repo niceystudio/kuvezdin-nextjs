@@ -6,7 +6,6 @@ import { useState } from "react";
 import { ButtonLink } from "@/components/Button";
 
 const navItems = [
-  { href: "/", label: "Почетна" },
   { href: "/ispovest", label: "О исповести" },
   { href: "/psaltir", label: "О псалтиру" },
   { href: "/post", label: "О посту" },
@@ -19,9 +18,8 @@ export default function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // On home page the logo / "Почетна" scrolls to top section
-  const isHome = pathname === "/";
-  const homeHref = isHome ? "#pocetna" : "/";
+  // On home page the logo scrolls to the top section
+  const homeHref = pathname === "/" ? "#pocetna" : "/";
 
   const logo = (
     <>
@@ -50,20 +48,21 @@ export default function SiteNav() {
       <nav className="sticky top-0 z-40 border-b border-[#C9A84C]/20 bg-[#4A0E0E]">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-6 sm:h-20">
-            {/* Logo (not linked) */}
-            <div className="flex shrink-0 items-center gap-3">{logo}</div>
+            {/* Logo links to home */}
+            <a href={homeHref} aria-label="Почетна" className="flex shrink-0 items-center gap-3">
+              {logo}
+            </a>
 
             {/* Desktop nav */}
             <div className="hidden items-center gap-1.5 lg:flex xl:gap-4">
               {navItems.map((item, i) => {
-                const href = item.href === "/" ? homeHref : item.href;
-                const isActive = item.href === "/" ? isHome : pathname === item.href;
+                const isActive = pathname === item.href;
                 return (
                   <span key={item.href} className="flex items-center gap-1.5 xl:gap-4">
                     {i > 0 && <div className="h-3 w-px bg-[#C9A84C]/30" />}
                     <a
-                      href={href}
-                      className={`whitespace-nowrap text-[12px] tracking-normal uppercase transition-colors xl:text-sm xl:tracking-wide ${
+                      href={item.href}
+                      className={`font-nav whitespace-nowrap text-[14px] tracking-wide uppercase transition-colors xl:text-base ${
                         isActive ? "text-[#C9A84C]" : "text-white/90 hover:text-[#C9A84C]"
                       }`}
                     >
@@ -120,13 +119,12 @@ export default function SiteNav() {
             </div>
             <nav className="space-y-1 p-6">
               {navItems.map((item) => {
-                const href = item.href === "/" ? homeHref : item.href;
-                const isActive = item.href === "/" ? isHome : pathname === item.href;
+                const isActive = pathname === item.href;
                 return (
                   <a
                     key={item.href}
-                    href={href}
-                    className={`block px-4 py-3 text-sm tracking-wide uppercase transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
+                    href={item.href}
+                    className={`font-nav block px-4 py-3 text-base tracking-wide uppercase transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
                       isActive ? "text-[#C9A84C]" : "text-white/90"
                     }`}
                     onClick={() => setOpen(false)}

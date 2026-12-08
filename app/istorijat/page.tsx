@@ -398,7 +398,7 @@ export default async function IstorijatPage() {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-5xl px-6 py-16">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
         {introSection ? (
           <section className="border-b border-[#6B1A1A]/15 pb-16">
             <div className="space-y-5">

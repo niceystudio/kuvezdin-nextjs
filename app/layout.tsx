@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Noto_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Agentation } from "agentation";
@@ -7,6 +8,13 @@ import { Agentation } from "agentation";
 const monahOCS = localFont({
   src: "./fonts/MonahOCS.otf",
   variable: "--font-monahocs",
+});
+
+const navSerif = Noto_Serif({
+  subsets: ["latin", "cyrillic"],
+  axes: ["wdth"],
+  variable: "--font-nav",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sr" className={monahOCS.variable}>
+    <html lang="sr" className={`${monahOCS.variable} ${navSerif.variable}`}>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Y8Y58RTDL4"

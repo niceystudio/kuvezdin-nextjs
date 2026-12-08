@@ -377,7 +377,7 @@ export default async function ZakonBozijiPage() {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-6xl px-6 py-16">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
         <section className="border-b border-[#6B1A1A]/15 py-16">
           <div className="mb-8 flex items-baseline gap-4">
             <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">

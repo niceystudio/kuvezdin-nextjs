@@ -17,7 +17,14 @@ export default function Home() {
     <div className="min-h-screen bg-[#FAF7F2]">
       <Hero />
 
-      <main className="container mx-auto px-6 py-16 max-w-5xl">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
+
+        {/* Увод */}
+        <p className="font-serif text-xl leading-relaxed text-[#4A3C2A] md:text-2xl md:leading-relaxed">
+          Драга браћо и сестре, на овој страници налазе се информације о
+          распореду богослужења и упутство онима који желе да присуствују
+          молитвама у нашој светој обитељи.
+        </p>
 
         {/* I. Дневни распоред богослужења */}
         <section className="mt-16 pb-16 border-b border-[#6B1A1A]/15" id="raspored">

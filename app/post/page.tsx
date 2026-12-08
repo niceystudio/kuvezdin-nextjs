@@ -77,7 +77,7 @@ export default function PostPage() {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-5xl px-6 py-16">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
         <section className="border-b border-[#6B1A1A]/15 pb-16">
           <blockquote className="mx-auto max-w-4xl border border-[#6B1A1A]/10 bg-[#FBF7EE] px-6 py-8 text-center md:px-10 md:py-10">
             <div className="mb-6 flex items-center justify-center gap-3 text-[#C9A84C]">

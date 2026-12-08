@@ -47,7 +47,7 @@ export default function IspovesPage() {
         </div>
       </section>
 
-      <main className="container mx-auto px-6 py-16 max-w-5xl">
+      <main className="container mx-auto max-w-[800px] px-6 py-16">
 
         {/* I. Основно о Светој тајни покајања */}
         <section className="pb-16 border-b border-[#6B1A1A]/15" id="osnovno">
