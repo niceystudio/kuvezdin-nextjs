@@ -43,7 +43,7 @@ export default function Hero() {
           fill
           preload={true}
           sizes="100vw"
-          className="object-cover"
+          className="hero-photo object-cover"
         />
         {/* Darkening for legibility: stronger at the center and bottom */}
         <div className="absolute inset-0 bg-[#140404]/45" />
@@ -94,7 +94,7 @@ export default function Hero() {
 
       {/* Quick info: overlaps the bottom of the hero */}
       <section aria-label="Најважније информације" className="relative z-10 px-4 sm:px-6">
-        <div className="mx-auto -mt-28 grid max-w-5xl grid-cols-2 border border-[#C9A84C]/30 bg-[#FBF7EE] shadow-[0_20px_50px_-20px_rgba(44,8,8,0.45)] md:-mt-32 md:grid-cols-4">
+        <div className="enter-late mx-auto -mt-28 grid max-w-5xl grid-cols-2 border border-[#C9A84C]/30 bg-[#FBF7EE] shadow-[0_20px_50px_-20px_rgba(44,8,8,0.45)] md:-mt-32 md:grid-cols-4">
           {quickInfo.map((item, i) => (
             <div
               key={item.label}

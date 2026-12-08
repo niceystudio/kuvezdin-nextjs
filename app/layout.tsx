@@ -4,6 +4,7 @@ import { Noto_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Agentation } from "agentation";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const monahOCS = localFont({
   src: "./fonts/MonahOCS.otf",
@@ -54,6 +55,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <ScrollReveal />
         {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
