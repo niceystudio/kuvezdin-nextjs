@@ -9,6 +9,7 @@ const navItems = [
   { href: "/", label: "Почетна" },
   { href: "/ispovest", label: "О исповести" },
   { href: "/psaltir", label: "О псалтиру" },
+  { href: "/post", label: "О посту" },
   { href: "/istorijat", label: "Историјат" },
   { href: "/galerija", label: "Галерија" },
   { href: "/zakon-boziji", label: "Закон Божији" },

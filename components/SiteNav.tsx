@@ -9,6 +9,7 @@ const navItems = [
   { href: "/", label: "Почетна" },
   { href: "/ispovest", label: "О исповести" },
   { href: "/psaltir", label: "О псалтиру" },
+  { href: "/post", label: "О посту" },
   { href: "/istorijat", label: "Историјат" },
   { href: "/galerija", label: "Галерија" },
   { href: "/zakon-boziji", label: "Закон Божији" },
@@ -53,16 +54,16 @@ export default function SiteNav() {
             <div className="flex shrink-0 items-center gap-3">{logo}</div>
 
             {/* Desktop nav */}
-            <div className="hidden items-center gap-3 lg:flex xl:gap-4">
+            <div className="hidden items-center gap-1.5 lg:flex xl:gap-4">
               {navItems.map((item, i) => {
                 const href = item.href === "/" ? homeHref : item.href;
                 const isActive = item.href === "/" ? isHome : pathname === item.href;
                 return (
-                  <span key={item.href} className="flex items-center gap-3 xl:gap-4">
+                  <span key={item.href} className="flex items-center gap-1.5 xl:gap-4">
                     {i > 0 && <div className="h-3 w-px bg-[#C9A84C]/30" />}
                     <a
                       href={href}
-                      className={`text-[13px] tracking-wide uppercase transition-colors xl:text-sm ${
+                      className={`whitespace-nowrap text-[12px] tracking-normal uppercase transition-colors xl:text-sm xl:tracking-wide ${
                         isActive ? "text-[#C9A84C]" : "text-white/90 hover:text-[#C9A84C]"
                       }`}
                     >
@@ -75,7 +76,7 @@ export default function SiteNav() {
               <ButtonLink
                 href="/zaduzbinarstvo"
                 variant="primary"
-                className="ml-2"
+                className="xl:ml-2"
               >
                 Задужбинарство
               </ButtonLink>
