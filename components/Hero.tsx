@@ -77,14 +77,14 @@ export default function Hero() {
             <ButtonAnchor
               href="#raspored"
               variant="primary"
-              className="font-nav w-full text-base! sm:w-auto sm:px-8!"
+              className="font-nav w-full text-[17px]! sm:w-auto sm:px-8!"
             >
               Распоред богослужења
             </ButtonAnchor>
             <ButtonAnchor
               href="#mapa"
               variant="secondary"
-              className="font-nav w-full border-[#F5EDD8]/60! text-base! text-[#F5EDD8]! hover:bg-[#F5EDD8]/10! sm:w-auto sm:px-8!"
+              className="font-nav w-full border-[#F5EDD8]/60! text-[17px]! text-[#F5EDD8]! hover:bg-[#F5EDD8]/10! sm:w-auto sm:px-8!"
             >
               Како доћи
             </ButtonAnchor>

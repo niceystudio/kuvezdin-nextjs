@@ -280,7 +280,7 @@ export default function GalleryBrowser({ sections }: GalleryBrowserProps) {
                     onClick={() =>
                       setVisible((current) => ({ ...current, [section.id]: shown + STEP }))
                     }
-                    className="font-nav border border-[#6B1A1A]/40 px-6 py-3 text-base text-[#6B1A1A] transition-colors hover:bg-[#6B1A1A] hover:text-[#F5EDD8]"
+                    className="font-nav border border-[#6B1A1A]/40 px-6 py-3 text-[17px] text-[#6B1A1A] transition-colors hover:bg-[#6B1A1A] hover:text-[#F5EDD8]"
                   >
                     Прикажи још ({remaining})
                   </button>

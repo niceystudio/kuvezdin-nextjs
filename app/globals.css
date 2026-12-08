@@ -339,3 +339,13 @@ h1 {
     font-size: var(--font-size);
   }
 }
+
+/* ── Reading sizes on larger screens: Garamond needs more size on a desktop ── */
+@media (min-width: 768px) {
+  :root {
+    --text-base: 1.1875rem; /* 19px */
+    --text-lg:   1.3125rem; /* 21px */
+    --text-xl:   1.4375rem; /* 23px */
+  }
+  body { font-size: 1.1875rem; }
+}

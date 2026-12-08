@@ -33,7 +33,7 @@ export default function SiteNav() {
         className="h-10 w-auto object-contain sm:h-14"
       />
       <div className="whitespace-nowrap text-[#F5EDD8]">
-        <p className="font-serif text-base leading-tight sm:text-lg sm:leading-tight lg:max-xl:text-base">Манастир Кувеждин</p>
+        <p className="font-serif text-base leading-tight sm:text-[19px] sm:leading-tight lg:max-xl:text-[17px]">Манастир Кувеждин</p>
         <p className="mt-0.5 text-[9px] tracking-wider text-[#C9A84C] uppercase sm:text-[10px]">
           Српска Православна Црква
           <span className="lg:max-xl:hidden"> · </span>
@@ -75,7 +75,7 @@ export default function SiteNav() {
               <ButtonLink
                 href="/zaduzbinarstvo"
                 variant="primary"
-                className="font-nav text-[14px]! xl:ml-2 xl:text-base!"
+                className="font-nav text-[14px]! xl:ml-2 xl:text-[17px]!"
               >
                 Задужбинарство
               </ButtonLink>
@@ -124,7 +124,7 @@ export default function SiteNav() {
                   <a
                     key={item.href}
                     href={item.href}
-                    className={`font-nav block px-4 py-3 text-lg tracking-normal transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
+                    className={`font-nav block px-4 py-3 text-[19px] tracking-normal transition-colors hover:bg-[#C9A84C]/10 hover:text-[#C9A84C] ${
                       isActive ? "text-[#C9A84C]" : "text-white/90"
                     }`}
                     onClick={() => setOpen(false)}
