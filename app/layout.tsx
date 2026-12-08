@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   title: "Manastir Kuveždin | Srpska pravoslavna crkva",
   description: "Informativna stranica manastira Kuveždin, Eparhije sremske, Srpske pravoslavne crkve.",
   icons: {
-    icon: "/Грб_СПЦ.png",
-    shortcut: "/Грб_СПЦ.png",
-    apple: "/Грб_СПЦ.png",
+    icon: "/kuvezdin-grb-ikonica.png",
+    shortcut: "/kuvezdin-grb-ikonica.png",
+    apple: "/kuvezdin-grb-ikonica.png",
   },
 };
 

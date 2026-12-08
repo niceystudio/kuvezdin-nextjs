@@ -7,11 +7,11 @@ export default function Footer() {
         <div className="flex justify-between items-start gap-8 flex-wrap mb-6">
           <div className="flex items-center gap-3 text-[#F5EDD8]">
             <Image
-              src="/Грб_СПЦ.png"
-              alt="Грб Српске православне цркве на сајту Манастира Кувеждин"
-              title="Грб Српске православне цркве"
-              width={48}
-              height={48}
+              src="/kuvezdin-futer-znak.webp"
+              alt="Знак Манастира Кувеждин"
+              title="Манастир Кувеждин"
+              width={229}
+              height={200}
               loading="lazy"
               className="h-12 w-auto object-contain"
             />
