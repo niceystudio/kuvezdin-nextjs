@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import HistoryImageGroup, {
@@ -9,6 +7,13 @@ import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import {
+  ChapterHeader,
+  StoryAside,
+  StoryLayout,
+  StoryMobileBar,
+  type StoryChapter,
+} from "@/components/HistoryStory";
 
 export const metadata = {
   title: "Istorija manastira | Manastir Kuveždin",
@@ -29,14 +34,6 @@ type Section = {
 };
 
 type HistoryImage = HistoryImageCard;
-
-const introPeriods = new Map<number, { label: string; title: string }>([
-  [0, { label: "XVI век", title: "Оснивање и први записи" }],
-  [3, { label: "XVII-XVIII век", title: "Обнова, пресељења и спорови" }],
-  [7, { label: "XVIII-XIX век", title: "Градитељски и духовни успон" }],
-  [13, { label: "XIX-XX век", title: "Културни значај и манастирски живот" }],
-  [15, { label: "XX-XXI век", title: "Страдање и обнова манастира" }],
-]);
 
 const imageCatalog: Record<number, HistoryImage> = {
   1: {
@@ -332,42 +329,57 @@ function renderImageGroup(ids: number[], key: string) {
   );
 }
 
+// The story in chapters: paragraph ranges refer to the flat paragraph index
+// used by imageGroups. The lead photo moves into the sticky card (and the
+// mobile chapter opener) and is left out of the inline photos.
+const chapterDefs: Array<{
+  numeral: string;
+  years: string;
+  title: string;
+  from: number;
+  to: number;
+  lead?: number;
+}> = [
+  { numeral: "I", years: "1520-1569", title: "Задужбина последњег деспота", from: 0, to: 2, lead: 1 },
+  { numeral: "II", years: "1650-1740", title: "Између разарања и сеоба", from: 3, to: 6 },
+  { numeral: "III", years: "XVIII-XIX век", title: "Барокни процват", from: 7, to: 12, lead: 4 },
+  { numeral: "IV", years: "XIX век-1941", title: "Светосавска химна и женски манастир", from: 13, to: 15, lead: 7 },
+  { numeral: "V", years: "1941-1946", title: "Страдање", from: 16, to: 23, lead: 12 },
+  { numeral: "VI", years: "1946-2004", title: "Рушевине и прва обнова", from: 24, to: 27, lead: 13 },
+  { numeral: "VII", years: "2005-2026", title: "Васкрсење светиње", from: 28, to: 32, lead: 26 },
+  { numeral: "VIII", years: "Данас", title: "Пет векова молитве", from: 33, to: 34, lead: 29 },
+];
+
+const closingFacts = [
+  { value: "500", label: "година трајања" },
+  { value: "7", label: "архимандрита" },
+  { value: "34", label: "игумана" },
+  { value: "100+", label: "јеромонаха и јерођакона" },
+];
+
 export default async function IstorijatPage() {
   const sections = await getSections();
-  const [introSection, ...restSections] = sections;
-  const introParagraphs =
-    introSection?.paragraphs.map((paragraph, index) => ({
-      paragraph,
-      globalIndex: index,
-      key: `intro-${index}`,
-    })) ?? [];
+  const paragraphs = sections.flatMap((section) => section.paragraphs);
 
-  const indexedRestSections = restSections.reduce<
-    Array<
-      Section & {
-        indexedParagraphs: Array<{
-          paragraph: Paragraph;
-          globalIndex: number;
-          key: string;
-        }>;
-      }
-    >
-  >((acc, section) => {
-    const previousCount =
-      acc.at(-1)?.indexedParagraphs.at(-1)?.globalIndex ?? introParagraphs.length - 1;
-    const startIndex = previousCount + 1;
-
-    acc.push({
-      ...section,
-      indexedParagraphs: section.paragraphs.map((paragraph, paragraphIndex) => ({
-        paragraph,
-        globalIndex: startIndex + paragraphIndex,
-        key: `${section.heading ?? "sekcija"}-${paragraphIndex}`,
-      })),
-    });
-
-    return acc;
-  }, []);
+  const chapters = chapterDefs.map((def, i) => {
+    const lead = def.lead ? imageCatalog[def.lead] : undefined;
+    const story: StoryChapter = {
+      id: `poglavlje-${i + 1}`,
+      numeral: def.numeral,
+      years: def.years,
+      title: def.title,
+      image: lead
+        ? {
+            src: lead.src,
+            alt: lead.alt,
+            caption: lead.caption,
+            fit: lead.imageFit === "contain" ? "contain" : "cover",
+          }
+        : undefined,
+    };
+    return { def, story };
+  });
+  const storyChapters = chapters.map((c) => c.story);
 
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -395,80 +407,59 @@ export default async function IstorijatPage() {
           <h1 className="font-serif text-[#F5EDD8]">
             Историја манастира
           </h1>
+          <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-[#F5EDD8]/85 md:text-xl">
+            Пет векова молитве, страдања и обнове - прича о светињи на Фрушкој гори, у осам поглавља.
+          </p>
         </div>
       </section>
 
-      <main className="container mx-auto max-w-[800px] px-6 py-16">
-        {introSection ? (
-          <section className="border-b border-[#6B1A1A]/15 pb-16">
-            <div className="space-y-5">
-              {introParagraphs.flatMap(({ paragraph, globalIndex, key }) => {
-                const nodes = [];
-                const period = introPeriods.get(globalIndex);
+      <StoryMobileBar chapters={storyChapters} />
 
-                if (period) {
-                  nodes.push(
+      <main className="container mx-auto max-w-6xl px-6 py-16">
+        <StoryLayout aside={<StoryAside chapters={storyChapters} />}>
+          {chapters.map(({ def, story }, chapterIndex) => (
+            <section
+              key={story.id}
+              id={story.id}
+              className={`scroll-mt-12 lg:scroll-mt-0 ${
+                chapterIndex === chapters.length - 1
+                  ? ""
+                  : "mb-16 border-b border-[#6B1A1A]/15 pb-16"
+              }`}
+            >
+              <ChapterHeader chapter={story} />
+
+              {chapterIndex === chapters.length - 1 ? (
+                <dl className="mb-10 grid grid-cols-2 border border-[#C9A84C]/30 bg-[#FBF7EE] md:grid-cols-4">
+                  {closingFacts.map((fact, i) => (
                     <div
-                      key={`period-${globalIndex}`}
-                      className="mt-8 border-t border-[#C9A84C]/30 pt-8 first:mt-0 first:border-t-0 first:pt-0"
+                      key={fact.label}
+                      className={`px-4 py-6 text-center ${i % 2 === 1 ? "border-l border-[#6B1A1A]/10" : ""} ${
+                        i >= 2 ? "border-t border-[#6B1A1A]/10 md:border-t-0" : ""
+                      } ${i === 2 ? "md:border-l" : ""}`}
                     >
-                      <p className="mb-2 text-xs font-semibold tracking-[0.18em] text-[#8D6A2B] uppercase">
-                        {period.label}
-                      </p>
-                      <h2 className="font-serif text-3xl text-[#6B1A1A]">
-                        {period.title}
-                      </h2>
-                    </div>,
-                  );
-                }
+                      <dt className="sr-only">{fact.label}</dt>
+                      <dd className="font-serif text-4xl text-[#6B1A1A]">{fact.value}</dd>
+                      <dd className="font-nav mt-1 text-sm text-[#6B5C4C]">{fact.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
 
-                nodes.push(renderParagraph(paragraph, key));
-                const group = imageGroups.get(globalIndex);
-                if (group) {
-                  nodes.push(renderImageGroup(group, `images-${globalIndex}`)!);
-                }
-                return nodes;
-              })}
-            </div>
-          </section>
-        ) : null}
-
-        {indexedRestSections.map((section, index) => (
-          <section
-            key={`${section.heading ?? "sekcija"}-${index}`}
-            className={
-              index === restSections.length - 1
-                ? "pb-16"
-                : "border-b border-[#6B1A1A]/15 pb-16"
-            }
-          >
-            {section.heading ? (
-              <div className="mt-12 mb-8 flex items-baseline gap-4">
-                <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">
-                  {index + 1}
-                </span>
-                <h2 className="font-serif text-4xl text-[#6B1A1A]">
-                  {section.heading}
-                </h2>
+              <div className="space-y-5">
+                {paragraphs.slice(def.from, def.to + 1).flatMap((paragraph, offset) => {
+                  const globalIndex = def.from + offset;
+                  const nodes = [renderParagraph(paragraph, `p-${globalIndex}`)];
+                  const group = imageGroups.get(globalIndex)?.filter((id) => id !== def.lead);
+                  if (group && group.length > 0) {
+                    nodes.push(renderImageGroup(group, `images-${globalIndex}`)!);
+                  }
+                  return nodes;
+                })}
               </div>
-            ) : (
-              <div className="mt-12" />
-            )}
-
-            <div className="space-y-5">
-              {section.indexedParagraphs.flatMap(({ paragraph, globalIndex, key }) => {
-                const nodes = [
-                  renderParagraph(paragraph, key),
-                ];
-                const group = imageGroups.get(globalIndex);
-                if (group) {
-                  nodes.push(renderImageGroup(group, `images-${globalIndex}`)!);
-                }
-                return nodes;
-              })}
-            </div>
-          </section>
-        ))}
+            </section>
+          ))}
+        </StoryLayout>
       </main>
 
       <Footer />
