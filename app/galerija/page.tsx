@@ -15,35 +15,42 @@ export const metadata = {
   },
 };
 
+// eyebrow: the period (years); title: what the period was about.
 const galleryPeriods = [
   {
     id: "prva-polovina-20-veka-ruske-monahinje",
-    title: "Прва половина 20. века - Период руских монахиња",
+    eyebrow: "Прва половина XX века",
+    title: "Период руских монахиња",
     folder: "prva-polovina-20-veka-ruske-monahinje",
   },
   {
     id: "druga-polovina-20-veka",
-    title: "Друга половина 20. века",
+    eyebrow: "Друга половина XX века",
+    title: "После рушења",
     folder: "druga-polovina-20-veka",
   },
   {
     id: "1994-2004",
-    title: "1994-2004",
+    eyebrow: "1994-2004",
+    title: "Прва обнова",
     folder: "1994-2004",
   },
   {
     id: "2005-2012",
-    title: "2005-2012",
+    eyebrow: "2005-2012",
+    title: "Васкрсење светиње",
     folder: "2005-2012",
   },
   {
     id: "2016-2020",
-    title: "2016-2020",
+    eyebrow: "2016-2020",
+    title: "Обнова конака",
     folder: "2016-2020",
   },
   {
     id: "2022-2026",
-    title: "2022-2026",
+    eyebrow: "2022-2026",
+    title: "Манастир данас",
     folder: "2022-2026",
   },
 ] as const;
@@ -84,6 +91,7 @@ async function getGallerySections() {
 
       return {
         id: period.id,
+        eyebrow: period.eyebrow,
         title: period.title,
         images,
       };
@@ -120,10 +128,13 @@ export default async function GalerijaPage() {
           <h1 className="font-serif text-[#F5EDD8]">
             Манастир Кувеждин кроз време
           </h1>
+          <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-[#F5EDD8]/85 md:text-xl">
+            Сто година у фотографијама - од руских монахиња, преко рушевина, до обновљене светиње.
+          </p>
         </div>
       </section>
 
-      <main className="container mx-auto max-w-7xl px-6 py-16">
+      <main className="container mx-auto max-w-7xl px-6 pb-16">
         <GalleryBrowser sections={sections} />
       </main>
 
