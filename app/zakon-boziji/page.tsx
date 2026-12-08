@@ -243,7 +243,7 @@ const inlineFigures: InlineFigure[] = [
       {
         src: "/zakon-boziji/porodica.jpg",
         alt: "Илустрација: насмејана породица, отац, мајка, син и ћерка, шетају заједно",
-        caption: "Породица, прва школа вере",
+        caption: "",
         aspectClassName: "aspect-[3/2]",
       },
     ],
