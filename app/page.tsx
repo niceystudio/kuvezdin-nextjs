@@ -12,6 +12,30 @@ export const metadata = {
   },
 };
 
+const visitInfo = [
+  {
+    title: "Групне посете",
+    accent: "border-t-[#C9A84C]",
+    rows: [
+      { label: "Манастир је отворен", value: "6:00-20:00", big: true, note: "За све посетиоце" },
+      {
+        label: "Најава",
+        value: "Обавезна за групе",
+        note: "Организоване посете аутобусом или минибусом морају бити унапред најављене и добити благослов.",
+      },
+    ],
+  },
+  {
+    title: "Коначење",
+    accent: "border-t-[#6B1A1A]",
+    rows: [
+      { label: "Ко може коначити", value: "Само мушке особе" },
+      { label: "Услов", value: "Непушачи", note: "Уз усмени благослов" },
+      { label: "Долазак", value: "До 19:30", big: true, note: "Најкасније до краја вечерње службе" },
+    ],
+  },
+];
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -173,37 +197,26 @@ export default function Home() {
             <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">IV</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Групне посете и коначење</h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 p-6">
-              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Групне посете</p>
-              <ul className="space-y-3">
-                <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed border-b border-[#6B1A1A]/8 pb-3">
-                  <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                  Организоване групне посете аутобусом или минибусом морају бити <strong className="text-[#6B1A1A]">унапред најављене</strong> и добити благослов.
-                </li>
-                <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed pb-3">
-                  <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                  За све посетиоце манастир је отворен од <strong className="text-[#6B1A1A]">6:00 до 20:00 часова</strong>.
-                </li>
-              </ul>
-            </div>
-            <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 p-6">
-              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Коначење</p>
-              <ul className="space-y-3">
-                <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed border-b border-[#6B1A1A]/8 pb-3">
-                  <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                  У манастиру могу коначити само <strong className="text-[#6B1A1A]">мушке особе</strong>.
-                </li>
-                <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed border-b border-[#6B1A1A]/8 pb-3">
-                  <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                  Услов: <strong className="text-[#6B1A1A]">непушачи</strong> са усменим благословом.
-                </li>
-                <li className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed pb-3">
-                  <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
-                  Долазак најкасније до краја вечерње службе - <strong className="text-[#6B1A1A]">19:30 часова</strong>.
-                </li>
-              </ul>
-            </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {visitInfo.map((card) => (
+              <div
+                key={card.title}
+                className={`border border-[#6B1A1A]/10 border-t-4 bg-[#FBF7EE] p-6 ${card.accent}`}
+              >
+                <h3 className="mb-5 font-serif text-xl text-[#6B1A1A]">{card.title}</h3>
+                <dl className="divide-y divide-[#6B1A1A]/10">
+                  {card.rows.map((row) => (
+                    <div key={row.label} className="py-4 first:pt-0 last:pb-0">
+                      <dt className="text-[11px] tracking-wider text-[#6B5C4C] uppercase">{row.label}</dt>
+                      <dd className={`mt-1 font-serif text-[#6B1A1A] ${row.big ? "text-3xl" : "text-xl"}`}>
+                        {row.value}
+                      </dd>
+                      {row.note && <dd className="mt-1 text-sm leading-relaxed text-[#6B5C4C]">{row.note}</dd>}
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </section>
 
