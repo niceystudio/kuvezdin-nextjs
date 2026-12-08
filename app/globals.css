@@ -30,6 +30,11 @@
   --color-surface-warm:   #E8DCC8;  /* Donation / account info box */
 }
 
+/* ── Anchor offset: keep sections clear of the sticky header (h-16 / sm:h-20) ── */
+/* Header height plus 2rem of breathing room above the section heading. */
+html { scroll-padding-top: 6rem; }
+@media (min-width: 640px) { html { scroll-padding-top: 7rem; } }
+
 /* ── Global h1 ──────────────────────────────────────────────────────────────── */
 h1 {
   font-family: var(--font-monahocs), serif;
