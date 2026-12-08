@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import HistoryImageGroup from "@/components/HistoryImageGroup";
+import { Fragment } from "react";
+import HistoryImageGroup, {
+  type HistoryImageCard,
+} from "@/components/HistoryImageGroup";
 import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -50,7 +53,10 @@ function parseMdContent(md: string): ContentBlock[] {
 
     if (line.startsWith("#")) {
       flushList();
-      blocks.push({ type: "heading", text: stripInline(line.replace(/^#+\s*/, "")) });
+      blocks.push({
+        type: "heading",
+        text: stripInline(line.replace(/^#+\s*/, "")),
+      });
       continue;
     }
 
@@ -99,11 +105,6 @@ const bookPhotos = [
     caption: "ЗАКОН БОЖИЈИ",
   },
   {
-    src: "/zakon-boziji/knjiga-02.jpg",
-    alt: "Књига Закон Божији, отворено издање Манастира Кувеждин",
-    caption: "КЊИГА ЗА ПОРОДИЦУ И ШКОЛУ",
-  },
-  {
     src: "/zakon-boziji/knjiga-ugao-96.jpg",
     alt: "Књига Закон Божији фотографисана из угла, издање Манастира Кувеждин",
     caption: "ИЗДАЊЕ МАНАСТИРА КУВЕЖДИН",
@@ -138,55 +139,194 @@ const contentScreens = Array.from({ length: 10 }, (_, index) => ({
   aspectClassName: "aspect-[3/4]",
 }));
 
+type InlineFigure = {
+  after: string;
+  width: string;
+  images: HistoryImageCard[];
+};
+
+const inlineFigures: InlineFigure[] = [
+  {
+    after: "Драга браћо и драге сестре",
+    width: "max-w-sm",
+    images: [
+      {
+        src: "/zakon-boziji/protojerej-serafim-slobodskoj.jpg",
+        alt: "Портрет протојереја Серафима Слободског, аутора књиге Закон Божији за породицу и школу",
+        caption: "Протојереј Серафим Слободској, аутор Закона Божијег",
+        aspectClassName: "aspect-[2/3]",
+      },
+    ],
+  },
+  {
+    after: "Свети Николај Жички",
+    width: "max-w-sm",
+    images: [
+      {
+        src: "/zakon-boziji/sveti-sava-srpski.jpg",
+        alt: "Фреска Светог Саве Српског у архијерејском одејању, са јеванђељем у руци",
+        caption: "Свети Сава, први архиепископ српски",
+        aspectClassName: "aspect-[2/3]",
+      },
+    ],
+  },
+  {
+    after: "Издавач Закона Божијег",
+    width: "max-w-4xl",
+    images: [
+      {
+        src: "/zakon-boziji/sveta-tajna-pricesca.jpg",
+        alt: "Илустрација Тајне вечере: Господ Исус Христос са апостолима установљава Свету Тајну Причешћа",
+        caption: "Исус Христос установљава Свету Тајну Причешћа",
+        aspectClassName: "aspect-[4/3]",
+      },
+      {
+        src: "/zakon-boziji/patrijarh-pavle.jpg",
+        alt: "Портрет блаженопочившег Патријарха српског Павла са патријарашким жезлом",
+        caption: "Блаженопочивши Патријарх српски Павле",
+        aspectClassName: "aspect-[4/3]",
+      },
+    ],
+  },
+  {
+    after: "„Треба се молити Богу",
+    width: "max-w-md",
+    images: [
+      {
+        src: "/zakon-boziji/crkvena-molitva.jpg",
+        alt: "Илустрација: свештеник служи пред олтаром, а деца и верници се моле у храму",
+        caption: "Деца на богослужењу, у молитви са свештеником",
+        aspectClassName: "aspect-[5/6]",
+      },
+    ],
+  },
+  {
+    after: "Господ је, у жељи",
+    width: "max-w-md",
+    images: [
+      {
+        src: "/zakon-boziji/porodica-put-do-hrama.jpg",
+        alt: "Илустрација: отац, мајка и двоје деце иду путем ка храму са три куполе",
+        caption: "Породица на путу ка храму",
+        aspectClassName: "aspect-[3/4]",
+      },
+    ],
+  },
+  {
+    after: "Све ти наведени услови",
+    width: "max-w-md",
+    images: [
+      {
+        src: "/zakon-boziji/kucna-molitva.jpg",
+        alt: "Илустрација: мајка са двоје деце крсти се пред иконама у кућном молитвеном кутку",
+        caption: "Кућна молитва пред иконама",
+        aspectClassName: "aspect-[4/5]",
+      },
+    ],
+  },
+  {
+    after: "У наше време неопходно",
+    width: "max-w-[240px]",
+    images: [
+      {
+        src: "/zakon-boziji/krsni-znak-tri-prsta.jpg",
+        alt: "Цртеж десне руке са три сабрана прста за крсни знак",
+        caption: "Крсни знак: три сабрана прста",
+        aspectClassName: "aspect-[1/2]",
+      },
+    ],
+  },
+  {
+    after: "Све те околности",
+    width: "max-w-2xl",
+    images: [
+      {
+        src: "/zakon-boziji/porodica.jpg",
+        alt: "Илустрација: насмејана породица, отац, мајка, син и ћерка, шетају заједно",
+        caption: "Породица, прва школа вере",
+        aspectClassName: "aspect-[3/2]",
+      },
+    ],
+  },
+];
+
+function figureAfter(block: ContentBlock) {
+  if (!("text" in block)) {
+    return undefined;
+  }
+  return inlineFigures.find((figure) => block.text.startsWith(figure.after));
+}
+
 function TextBlocks({ blocks }: { blocks: ContentBlock[] }) {
   return (
     <div className="space-y-6">
       {blocks.map((block, index) => {
-        if (block.type === "heading") {
-          return (
-            <h2
-              key={`${block.text}-${index}`}
-              className="pt-6 text-center font-serif text-3xl text-[#6B1A1A]"
-            >
-              {block.text}
-            </h2>
-          );
+        const figure = figureAfter(block);
+        if (!figure) {
+          return renderBlock(block, index);
         }
-
-        if (block.type === "blockquote") {
-          return (
-            <blockquote
-              key={`blockquote-${index}`}
-              className="border-l-4 border-[#C9A84C] bg-[#F5EDD8] px-6 py-5 font-serif text-lg italic leading-relaxed text-[#6B1A1A]"
-            >
-              {block.text}
-            </blockquote>
-          );
-        }
-
-        if (block.type === "list") {
-          return (
-            <ol
-              key={`list-${index}`}
-              className="space-y-3 pl-6 text-base leading-relaxed text-[#4A3C2A]"
-            >
-              {block.items.map((item, itemIndex) => (
-                <li key={`${itemIndex}-${item}`}>{item}</li>
-              ))}
-            </ol>
-          );
-        }
-
         return (
-          <p
-            key={`${index}-${block.text.slice(0, 24)}`}
-            className="text-base leading-relaxed text-[#4A3C2A]"
-          >
-            {block.text}
-          </p>
+          <Fragment key={`figure-${index}`}>
+            {renderBlock(block, index)}
+            <div className={`mx-auto w-full ${figure.width} py-4`}>
+              <HistoryImageGroup
+                images={figure.images.map((image) => ({
+                  ...image,
+                  imageFit: "contain" as const,
+                }))}
+                className={`grid gap-4 ${figure.images.length > 1 ? "md:grid-cols-2" : ""}`}
+              />
+            </div>
+          </Fragment>
         );
       })}
     </div>
+  );
+}
+
+function renderBlock(block: ContentBlock, index: number) {
+  if (block.type === "heading") {
+    return (
+      <h2
+        key={`${block.text}-${index}`}
+        className="pt-6 text-center font-serif text-3xl text-[#6B1A1A]"
+      >
+        {block.text}
+      </h2>
+    );
+  }
+
+  if (block.type === "blockquote") {
+    return (
+      <blockquote
+        key={`blockquote-${index}`}
+        className="border-l-4 border-[#C9A84C] bg-[#F5EDD8] px-6 py-5 font-serif text-lg italic leading-relaxed text-[#6B1A1A]"
+      >
+        {block.text}
+      </blockquote>
+    );
+  }
+
+  if (block.type === "list") {
+    return (
+      <ol
+        key={`list-${index}`}
+        className="space-y-3 pl-6 text-base leading-relaxed text-[#4A3C2A]"
+      >
+        {block.items.map((item, itemIndex) => (
+          <li key={`${itemIndex}-${item}`}>{item}</li>
+        ))}
+      </ol>
+    );
+  }
+
+  return (
+    <p
+      key={`${index}-${block.text.slice(0, 24)}`}
+      className="text-base leading-relaxed text-[#4A3C2A]"
+    >
+      {block.text}
+    </p>
   );
 }
 
@@ -198,10 +338,13 @@ export default async function ZakonBozijiPage() {
   const [titleBlock, ...restBlocks] = blocks;
   const titleText =
     titleBlock && "text" in titleBlock ? titleBlock.text : "Закон Божији";
-  const headingIndex = restBlocks.findIndex((block) => block.type === "heading");
+  const headingIndex = restBlocks.findIndex(
+    (block) => block.type === "heading",
+  );
   const introBlocks =
     headingIndex === -1 ? restBlocks : restBlocks.slice(0, headingIndex);
-  const headingBlock = headingIndex === -1 ? undefined : restBlocks[headingIndex];
+  const headingBlock =
+    headingIndex === -1 ? undefined : restBlocks[headingIndex];
   const prefaceHeading =
     headingBlock && headingBlock.type === "heading" ? headingBlock : undefined;
   const prefaceBlocks =
@@ -230,9 +373,7 @@ export default async function ZakonBozijiPage() {
           <p className="mb-4 text-[10px] tracking-[0.25em] text-[#C9A84C] uppercase">
             КЊИГА ЗА ПОРОДИЦУ И ШКОЛУ
           </p>
-          <h1 className="font-serif text-[#F5EDD8]">
-            {titleText}
-          </h1>
+          <h1 className="font-serif text-[#F5EDD8]">{titleText}</h1>
         </div>
       </section>
 
