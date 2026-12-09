@@ -200,10 +200,10 @@ export default function MolitvaPage() {
 
             <figure className="border border-[#C9A84C]/40 bg-[#FBF7EE] p-2 md:p-3">
               <Image
-                src="/molitva/osenjivanje-krsnim-znakom.webp"
-                alt="Осењивање крсним знаком: три сложена прста десне руке; правилан крст (чело, груди, десно па лево раме) радост је анђелима, а обрнути крст радост демонима"
-                width={1535}
-                height={1024}
+                src="/molitva/pravilno-krsno-znamenje.webp"
+                alt="Осењивање крсним знаком: три сложена прста десне руке; правилно (чело, стомак, десно па лево раме) радост је анђелима, а обрнути крст радост демонима"
+                width={1260}
+                height={768}
                 sizes="(min-width: 1024px) 976px, 100vw"
                 className="h-auto w-full"
               />
