@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ButtonLink } from "@/components/Button";
 
 const navItems = [
   { href: "/ispovest", label: "О исповести" },
@@ -54,11 +53,11 @@ export default function SiteNav() {
             </a>
 
             {/* Desktop nav */}
-            <div className="hidden items-center gap-1.5 lg:flex xl:gap-4">
+            <div className="hidden items-center gap-1.5 lg:flex xl:gap-3 2xl:gap-4">
               {navItems.map((item, i) => {
                 const isActive = pathname === item.href;
                 return (
-                  <span key={item.href} className="flex items-center gap-1.5 xl:gap-4">
+                  <span key={item.href} className="flex items-center gap-1.5 xl:gap-3 2xl:gap-4">
                     {i > 0 && <div className="h-3 w-px bg-[#C9A84C]/30" />}
                     <a
                       href={item.href}
@@ -71,14 +70,16 @@ export default function SiteNav() {
                   </span>
                 );
               })}
-              <div className="h-3 w-px bg-[#C9A84C]/30" />
-              <ButtonLink
+              <a
                 href="/zaduzbinarstvo"
-                variant="primary"
-                className="font-nav text-[14px]! xl:ml-2 xl:text-[17px]!"
+                className={`font-nav ml-1.5 whitespace-nowrap border px-3 py-1 text-[15px] tracking-normal transition-colors xl:ml-2 xl:text-[17px] ${
+                  pathname === "/zaduzbinarstvo"
+                    ? "border-[#C9A84C] bg-[#C9A84C]/15 text-[#C9A84C]"
+                    : "border-[#C9A84C]/60 text-white/90 hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                }`}
               >
                 Задужбинарство
-              </ButtonLink>
+              </a>
             </div>
 
             {/* Mobile burger */}
@@ -133,15 +134,17 @@ export default function SiteNav() {
                   </a>
                 );
               })}
-              <ButtonLink
+              <a
                 href="/zaduzbinarstvo"
-                variant="primary"
-                fullWidth
-                className="font-nav mt-4 text-base!"
+                className={`font-nav mt-4 block border px-4 py-3 text-center text-[19px] tracking-normal transition-colors ${
+                  pathname === "/zaduzbinarstvo"
+                    ? "border-[#C9A84C] bg-[#C9A84C]/15 text-[#C9A84C]"
+                    : "border-[#C9A84C]/60 text-[#F5EDD8] hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                }`}
                 onClick={() => setOpen(false)}
               >
                 Задужбинарство
-              </ButtonLink>
+              </a>
             </nav>
           </div>
         </>

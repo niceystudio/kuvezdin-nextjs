@@ -20,7 +20,7 @@ export default function Footer() {
               <p className="text-[10px] text-[#C9A84C] tracking-wider uppercase mt-1">Српска Православна Црква · Епархија Сремска</p>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-1">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {[
               { label: "О исповести", href: "/ispovest" },
               { label: "О псалтиру", href: "/psaltir" },
@@ -30,12 +30,12 @@ export default function Footer() {
               { label: "Закон Божији", href: "/zakon-boziji" },
               { label: "Задужбинарство", href: "/zaduzbinarstvo" },
             ].map(({ label, href }) => (
-              <a key={label} href={href} className="text-[11px] text-[#F5EDD8]/55 hover:text-[#C9A84C] transition-colors">{label}</a>
+              <a key={label} href={href} className="font-nav text-[15px] text-[#F5EDD8]/75 transition-colors hover:text-[#C9A84C] md:text-[17px]">{label}</a>
             ))}
           </nav>
         </div>
         <div className="pt-4 border-t border-[#C9A84C]/10 text-center">
-          <p className="text-[10px] text-[#F5EDD8]/30 tracking-wide">Манастир Кувеждин · Сремска епархија СПЦ</p>
+          <p className="text-xs tracking-wide text-[#F5EDD8]/40">Манастир Кувеждин · Сремска епархија СПЦ</p>
         </div>
       </div>
     </footer>
