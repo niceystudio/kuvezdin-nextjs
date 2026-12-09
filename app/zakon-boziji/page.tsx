@@ -383,7 +383,9 @@ export default async function ZakonBozijiPage() {
             <span className="font-serif text-5xl leading-none text-[#C9A84C]/50">
               I
             </span>
-            <h2 className="font-serif text-4xl text-[#6B1A1A]">Предговор</h2>
+            <h2 className="font-serif text-4xl text-[#6B1A1A]">
+              Предговор српском издању
+            </h2>
           </div>
           <TextBlocks blocks={introBlocks} />
         </section>
@@ -395,7 +397,7 @@ export default async function ZakonBozijiPage() {
                 II
               </span>
               <h2 className="font-serif text-4xl text-[#6B1A1A]">
-                {prefaceHeading.text}
+                Предговор руском издању
               </h2>
             </div>
             <TextBlocks blocks={prefaceBlocks} />
