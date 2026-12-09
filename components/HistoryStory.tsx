@@ -107,7 +107,7 @@ export function StoryAside({ chapters }: { chapters: StoryChapter[] }) {
               </div>
             ))}
           </div>
-          <figcaption className="mt-2 min-h-[2.5rem] text-[11px] leading-snug tracking-wider text-[#6B5C4C] uppercase">
+          <figcaption className="mt-2 min-h-[2.5rem] text-center text-[11px] leading-snug tracking-wider text-[#6B5C4C] uppercase">
             {current.image?.caption}
           </figcaption>
         </figure>

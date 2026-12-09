@@ -95,7 +95,7 @@ export default function HistoryImageGroup({
                 </div>
               </button>
               {image.caption ? (
-                <figcaption className="border-t border-[#6B1A1A]/10 px-4 py-3 text-[11px] leading-5 tracking-[0.08em] text-[#6B5C4C] uppercase">
+                <figcaption className="border-t border-[#6B1A1A]/10 px-4 py-3 text-center text-[11px] leading-5 tracking-[0.08em] text-[#6B5C4C] uppercase">
                   {image.caption}
                 </figcaption>
               ) : null}
@@ -157,7 +157,7 @@ export default function HistoryImageGroup({
                 ) : null}
               </div>
               {selectedImage.caption ? (
-                <div className="border-t border-[#6B1A1A]/10 px-5 py-4 text-xs leading-6 tracking-[0.08em] text-[#6B5C4C] uppercase">
+                <div className="border-t border-[#6B1A1A]/10 px-5 py-4 text-center text-xs leading-6 tracking-[0.08em] text-[#6B5C4C] uppercase">
                   {selectedImage.caption}
                 </div>
               ) : null}
