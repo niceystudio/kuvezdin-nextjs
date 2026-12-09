@@ -311,7 +311,7 @@ function renderBlock(block: ContentBlock, index: number) {
     return (
       <ol
         key={`list-${index}`}
-        className="space-y-3 pl-6 text-base leading-relaxed text-[#4A3C2A]"
+        className="space-y-3 pl-6 text-lg md:text-xl leading-relaxed text-[#6B1A1A]"
       >
         {block.items.map((item, itemIndex) => (
           <li key={`${itemIndex}-${item}`}>{item}</li>
@@ -323,7 +323,7 @@ function renderBlock(block: ContentBlock, index: number) {
   return (
     <p
       key={`${index}-${block.text.slice(0, 24)}`}
-      className="text-base leading-relaxed text-[#4A3C2A]"
+      className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]"
     >
       {block.text}
     </p>

@@ -22,7 +22,7 @@ function SectionHeading({ number, children }: { number: string; children: React.
 }
 
 function Paragraph({ children }: { children: React.ReactNode }) {
-  return <p className="text-base leading-relaxed text-[#4A3C2A]">{children}</p>;
+  return <p className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]">{children}</p>;
 }
 
 function Citat({

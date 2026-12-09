@@ -58,13 +58,13 @@ export default function IspovesPage() {
           <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-6">из Закона Божијег</p>
 
           <div className="space-y-5">
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               <strong className="text-[#6B1A1A]">Покајање је Света тајна</strong>, у којој верујући човек исповеда (открива усно) своје грехе Богу у присуству свештеника и добија кроз свештеника опроштај грехова - од Самог Господа Исуса Христа.
             </p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               Исус Христос дао је светим <strong className="text-[#6B1A1A]">апостолима</strong>, а кроз њих и свим <strong className="text-[#6B1A1A]">свештеницима</strong>, власт да разрешују (опраштају) грехе: <em>„Примите Духа Светога. Коме опростите грехе, том се опраштају; и коме оставите, на том остају"</em> (Јн. 20, 22-23). Још је Јован Крститељ, припремајући људе за примање Спаситеља, проповедао „крштење покајања за опроштење грехова. И крштаваше их све у реци Јордану, и <strong className="text-[#6B1A1A]">исповедаху грехе своје</strong>" (Мк.1, 4-5).
             </p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               Свети апостоли, примивши од Бога за то власт, савршавали су тајну покајања: „многи од оних који су поверовали, долажаху те <strong className="text-[#6B1A1A]">исповедаху</strong> и <strong className="text-[#6B1A1A]">казиваху</strong> дела своја" (Дела ап. 19, 18).
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function IspovesPage() {
               "чврста намера да се исправи свој живот",
               "вера у Господа Исуса Христа и нада на Његово милосрђе",
             ].map((stavka) => (
-              <li key={stavka} className="pl-6 relative text-base text-[#4A3C2A] leading-relaxed">
+              <li key={stavka} className="pl-6 relative text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
                 <span className="absolute left-0 top-2 text-[7px] text-[#C9A84C]">✦</span>
                 {stavka}
               </li>
@@ -87,7 +87,7 @@ export default function IspovesPage() {
           </ul>
 
           <div className="bg-[#F2EDE3] border-l-4 border-[#6B1A1A] p-5">
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               У посебним случајевима на покајаног се налаже <strong className="text-[#6B1A1A]">„епитимија"</strong> (грчка реч - забрана, ограничење), која се састоји од добрих дела и неких лишавања, направљених због савладавања греховних навика.
             </p>
           </div>
@@ -113,23 +113,23 @@ export default function IspovesPage() {
           </ZoomableImage>
 
           <div className="space-y-5 mb-10">
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               Поред наведеног одломка о Светој тајни покајања из уџбеника веронауке Закон Божији, сматрамо да је веома корисно за сваког православног хришћанина да буде упознат са тиме какав је пут душе упокојеног хришћанина у периоду од смрти тела до четрдесетог дана. У наставку следи светоотачки текст који то открива, и који у исто време за православне вернике може представљати веома добро <strong className="text-[#6B1A1A]">упутство за исповест</strong>.
             </p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               У време Светог и славног преподобног Оца нашег <strong className="text-[#6B1A1A]">Василија новог</strong> (IX век), великог чудотворца и угодника Божјег, даром Духа Светог, Којим овај беше испуњен још од детињства, дешаваху се по његовим молитвама, Божјом Благодаћу, силом и премудрошћу, дивна и необична чудеса. Посебно су корисне за опште спасење свих људи, по његовим светим и Богу милим молитвама, две визије ученика његовог, Григорија.
             </p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               <strong className="text-[#6B1A1A]">Прва је о митарствима</strong> - царинарницама душе човечје, кроз која ова има да прође и да се испита, те да јој се одреди место вечног боравка после смрти.
             </p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               <strong className="text-[#6B1A1A]">Друга визија је о Страшном суду Божјем</strong> и ономе шта ће се после Страшног суда збити.
             </p>
           </div>
 
           <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 p-6 mb-10">
             <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-4">Шта су митарства</p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed mb-4">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-4">
               Митарства су нека врста царинарница, на које наилазе душе умрлих људи улазећи ка престолу Небеског Судије. На митарствима стоје духови зла и траже од сваке душе царину или откуп за грехе које је починила. Та царина, тај откуп састоји се у добрим делима, супротним учињеном греху. Назив: митарства и митари, позајмљен је из историје јеврејске. Код Јевреја митарима су се називала лица, одређена од Римљана за скупљање пореза. При том послу, митари су употребљавали сва могућа средства, само да би што више скупили дажбина. Митари су стојали код нарочитих царинарница, или трошаринских станица, и наплаћивали за преношену робу трошарину. Те трошаринске станице називале су се митнице, митарства. Овај назив хришћански писци су употребили и назвали митарствима она места у ваздуху између земље и неба, на којима зли дуси задржавају душе покојника при њиховом улазу ка Престолу Господњем, истражују њихове грехе, и на тај начин низводе у ад.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function IspovesPage() {
           {/* Citat sv. Kirila */}
           <div className="border-l-4 border-[#C9A84C] pl-6 mb-10">
             <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-3">Свети Кирило Александријски (444. год.) - О исходу душе</p>
-            <p className="text-base text-[#4A3C2A] leading-relaxed">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
               „При разлучењу душе наше са телом, стаће пред нас, с једне стране, војска и Силе небеске, с друге - власти таме, старешине ваздушних митарстава, изобличитељи наших дела. Угледавши их, душа ће задрхтати и устрептати; и у тој пометености и ужасу она ће тражити себи заштиту у анђела Божијих. Но и примљена од анђела и под њиховим окриљем пролазећи ваздушно пространство и улазећи на висину, она ће наићи на разна митарства која ће јој препречавати пут њен у Царство, заустављати и задржавати њено стремљење ка Царству. На сваком од ових митарстава тражиће се рачуна за посебне грехе... И ако се душа због побожног и богоугодног живота свог покаже достојна награде, узеће је Анђели и она ће неустрашиво полетети к Царству... Ако се пак, напротив, покаже да је она проводила живот у нераду и неуздржавању, онда ће она чути онај страшни глас: Нека се узме безбожник, нека не види славе Господње! (Ис. 26, 10); тада ће је оставити Анђели Божији и узеће је страшни демони, и душа, везана нераздрешивим узама, строваљује се у тамнице пакла."
             </p>
           </div>
@@ -162,10 +162,10 @@ export default function IspovesPage() {
             </ZoomableImage>
             <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 p-6">
               <h3 className="text-xl text-[#6B1A1A] font-serif mb-4">Преп. Теодора Цариградска</h3>
-              <p className="text-base text-[#4A3C2A] leading-relaxed mb-4">
+              <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-4">
                 Христочежњива монахиња и самопрегорна послушница светог Василија Новог. По смрти јавила се Григорију, ученику св. Василија Новог, и описала му свих <strong className="text-[#6B1A1A]">двадесет митарстава</strong>, кроз која је душа њена прошла после разлучења од тела, док није помоћу молитава св. Василија ушла у вечни покој.
               </p>
-              <p className="text-base text-[#4A3C2A] leading-relaxed">
+              <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
                 Преставила се 30. децембра 940. године.
               </p>
               <hr className="border-t border-[#C9A84C]/30 my-4" />
@@ -185,7 +185,7 @@ export default function IspovesPage() {
             <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">III</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Двадесет митарстава</h2>
           </div>
-          <p className="text-base text-[#4A3C2A] leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-8">
             Двадесет митарстава, која могу послужити као добро <strong className="text-[#6B1A1A]">упутство за исповест</strong>.
           </p>
 
@@ -212,7 +212,7 @@ export default function IspovesPage() {
           </div>
 
           <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A] p-6 md:p-8">
-            <p className="text-base text-[#4A3C2A] leading-relaxed mb-6">
+            <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-6">
               Треба обратити пажњу на то, као што је већ речено, да је Преподобна Теодора живела у 10. веку, када се живот у многом разликаовао од садашњег. Замке злих духова се разликују, заправо постају све лукавије и опасније, а самим тим и греси савременог човека се умножавају и добијају нове форме. Овде ћемо навести само неке од најтежих и најраспрострањенијих са којим се наши духовницу свакодневно сусрећу на исповестима:
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -228,7 +228,7 @@ export default function IspovesPage() {
                 "тражење помоћи од врачара, хоџа и сличних",
                 "бављење јогом и медитацијом",
               ].map((greh) => (
-                <div key={greh} className="pl-5 relative text-sm text-[#4A3C2A] leading-relaxed font-semibold">
+                <div key={greh} className="pl-5 relative text-sm text-[#6B1A1A] leading-relaxed font-semibold">
                   <span className="absolute left-0 top-1.5 text-[7px] text-[#6B1A1A]">✦</span>
                   {greh}
                 </div>
@@ -245,7 +245,7 @@ export default function IspovesPage() {
           </div>
           <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-8">из списа св. Макарија Александријског</p>
 
-          <p className="text-base text-[#4A3C2A] leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-8">
             Једном Свети Макарије Александриски упита Анђеле који су га пратили по пустињи: „Пошто је од Светих Отаца предато да се у Цркви врши принос Богу за преминулог у трећи, девети и четрдесети дан, каква онда од тога бива корист по душу покојника?" Анђео одговори: „Бог није допустио да ишта непотребно и некорисно бива у Његовој Цркви."
           </p>
 
@@ -253,21 +253,21 @@ export default function IspovesPage() {
             <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A] p-6">
               <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-2">Трећи дан</p>
               <p className="text-3xl text-[#6B1A1A] font-serif mb-4">3.</p>
-              <p className="text-sm text-[#4A3C2A] leading-relaxed">
+              <p className="text-sm text-[#6B1A1A] leading-relaxed">
                 Када у трећи дан бива у Цркви принос, онда душа умрлога добија од чувајућег је Анђела олакшање у тузи коју она осећа због разлучења са телом. У трећи дан Онај који је васкрсао из мртвих наређује да се свака хришћанска душа, по угледу на Његово васкрсење, узнесе на небеса ради поклоњења Богу свих. После поклоњења Богу, Бог наређује да се покажу души разна и пријатна насеља Светих и лепота Раја. Све то разгледа душа шест дана.
               </p>
             </div>
             <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#C9A84C] p-6">
               <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-2">Девети дан</p>
               <p className="text-3xl text-[#6B1A1A] font-serif mb-4">9.</p>
-              <p className="text-sm text-[#4A3C2A] leading-relaxed">
+              <p className="text-sm text-[#6B1A1A] leading-relaxed">
                 А после разгледања у току шест дана свих радости Праведника, Анђели је поново узносе на поклоњење Богу. Стога, добро чини Црква, вршећи у девети дан службе и принос за усопшег. После другог поклоњења, Владика свих наређује одвести душу у пакао и показати јој сва тамошња места мучења, разна одељења пакла, и разноврсна мучења нечестивих.
               </p>
             </div>
             <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A]/40 p-6">
               <p className="text-xs font-semibold text-[#6B5C4C] tracking-wider uppercase mb-2">Четрдесети дан</p>
               <p className="text-3xl text-[#6B1A1A] font-serif mb-4">40.</p>
-              <p className="text-sm text-[#4A3C2A] leading-relaxed">
+              <p className="text-sm text-[#6B1A1A] leading-relaxed">
                 По овим разним местима мука, душа се носи тридесет дана, дршћући, да и сама не буде осуђена на затвор у њима. У четрдесети дан душа се опет узноси на поклоњење Богу; и тада већ Судија одређује души место које одговара њој према њеним делима. Стога Црква поступа правилно, чинећи у четрдесети дан помен за преминуле.
               </p>
             </div>

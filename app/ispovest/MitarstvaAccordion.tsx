@@ -125,7 +125,7 @@ export default function MitarstvaAccordion() {
           {open === i && (
             <div className="px-6 pb-6 pt-2 border-t border-[#6B1A1A]/8">
               {m.tekst.split("\n\n").map((paragraph, j) => (
-                <p key={j} className="text-base text-[#4A3C2A] leading-relaxed mb-4 last:mb-0">
+                <p key={j} className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-4 last:mb-0">
                   {paragraph}
                 </p>
               ))}

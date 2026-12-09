@@ -120,7 +120,7 @@ export default async function ZaduzbinarstvoPage() {
             <p className="font-serif text-2xl leading-10 text-[#6B1A1A]">
               Драга браћо и сестре у Христу,
             </p>
-            <p className="text-lg leading-9 text-[#4A3C2A]">{intro}</p>
+            <p className="text-lg leading-9 text-[#6B1A1A]">{intro}</p>
           </div>
         </section>
 
@@ -132,7 +132,7 @@ export default async function ZaduzbinarstvoPage() {
           </div>
           <div className="grid gap-8 border border-[#6B1A1A]/15 bg-[#E8DCC8] p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div className="max-w-2xl">
-              <p className="mb-3 text-base text-[#4A3C2A]">
+              <p className="mb-3 text-lg md:text-xl text-[#6B1A1A]">
                 Ваше добровољне прилоге можете уплатити на следећи рачун:
               </p>
               <p className="mb-2 text-2xl font-semibold tracking-wide text-[#6B1A1A]">

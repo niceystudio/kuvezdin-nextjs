@@ -274,14 +274,14 @@ export default function PsaltirPage() {
               }
 
               return (
-                <p key={index} className="text-base leading-relaxed text-[#4A3C2A]">
+                <p key={index} className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]">
                   {item.text}
                 </p>
               );
             })}
           </div>
 
-          <blockquote className="mt-10 border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 text-base leading-relaxed text-[#4A3C2A] italic">
+          <blockquote className="mt-10 border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 text-lg md:text-xl leading-relaxed text-[#6B1A1A] italic">
             Не треба се бринути и узнемиравати уколико смисао псалама није
             јасан. Светитељ Варсануфије Оптински о томе говори овако:{" "}
             &quot;Ти не разумеш али бесови разумеју и беже&quot;.
@@ -300,7 +300,7 @@ export default function PsaltirPage() {
 
           <div className="space-y-5">
             {zaNovoupokojene.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-relaxed text-[#4A3C2A]">
+              <p key={paragraph} className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]">
                 {paragraph}
               </p>
             ))}
@@ -365,7 +365,7 @@ export default function PsaltirPage() {
                     +
                   </span>
                 </summary>
-                <p className="pb-5 pr-8 text-base leading-[1.6] text-[#4A3C2A]">
+                <p className="pb-5 pr-8 text-lg md:text-xl leading-[1.6] text-[#6B1A1A]">
                   {odgovor}
                 </p>
               </details>

@@ -280,7 +280,7 @@ function renderParagraph(paragraph: Paragraph, key: string) {
     return (
       <blockquote
         key={key}
-        className="border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 font-serif text-lg leading-8 text-[#4A3C2A]"
+        className="border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 font-serif text-lg leading-8 text-[#6B1A1A]"
       >
         <div className="space-y-1">
           {paragraph.lines.map((line, index) => (
@@ -294,7 +294,7 @@ function renderParagraph(paragraph: Paragraph, key: string) {
   }
 
   return (
-    <p key={key} className="text-base leading-relaxed text-[#4A3C2A]">
+    <p key={key} className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]">
       {paragraph.text}
     </p>
   );
