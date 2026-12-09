@@ -74,8 +74,8 @@ export default function SiteNav() {
                 href="/zaduzbinarstvo"
                 className={`font-nav ml-1.5 whitespace-nowrap border px-3 py-1 text-[15px] tracking-normal transition-colors xl:ml-2 xl:text-[17px] ${
                   pathname === "/zaduzbinarstvo"
-                    ? "border-[#C9A84C] bg-[#C9A84C]/15 text-[#C9A84C]"
-                    : "border-[#C9A84C]/60 text-white/90 hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                    ? "border-[#E8C96A] bg-[#E8C96A] text-[#1A1209]"
+                    : "border-[#C9A84C] bg-[#C9A84C] text-[#1A1209] hover:border-[#E8C96A] hover:bg-[#E8C96A]"
                 }`}
               >
                 Задужбинарство
@@ -138,8 +138,8 @@ export default function SiteNav() {
                 href="/zaduzbinarstvo"
                 className={`font-nav mt-4 block border px-4 py-3 text-center text-[19px] tracking-normal transition-colors ${
                   pathname === "/zaduzbinarstvo"
-                    ? "border-[#C9A84C] bg-[#C9A84C]/15 text-[#C9A84C]"
-                    : "border-[#C9A84C]/60 text-[#F5EDD8] hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                    ? "border-[#E8C96A] bg-[#E8C96A] text-[#1A1209]"
+                    : "border-[#C9A84C] bg-[#C9A84C] text-[#1A1209] hover:border-[#E8C96A] hover:bg-[#E8C96A]"
                 }`}
                 onClick={() => setOpen(false)}
               >
