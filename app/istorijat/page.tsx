@@ -354,7 +354,7 @@ const closingFacts = [
   { value: "500", label: "година трајања" },
   { value: "7", label: "архимандрита" },
   { value: "34", label: "игумана" },
-  { value: "100+", label: "јеромонаха и јерођакона" },
+  { value: "100+", label: "јеромонаха, јерођакона и монаха" },
 ];
 
 export default async function IstorijatPage() {
