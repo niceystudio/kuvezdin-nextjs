@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import DonationActions from "@/components/DonationActions";
+import HistoryImageGroup from "@/components/HistoryImageGroup";
 
 export const metadata = {
   title: "Manastir Kuveždin | Raspored bogosluženja, istorijat, galerija",
@@ -49,6 +50,18 @@ export default function Home() {
           распореду богослужења и упутство онима који желе да присуствују
           молитвама у нашој светој обитељи.
         </p>
+
+        <HistoryImageGroup
+          images={[
+            {
+              src: "/pocetna/manastir-kuvezdin-pogled.webp",
+              alt: "Поглед на манастир Кувеждин у пролеће: храм Светог Саве са високим звоником, окружен конацима, на падини Фрушке горе",
+              caption: "Манастир Кувеждин",
+              aspectClassName: "aspect-[4/3]",
+            },
+          ]}
+          className="mt-12 grid"
+        />
 
         {/* I. Дневни распоред богослужења */}
         <section className="mt-16 pb-16 border-b border-[#6B1A1A]/15" id="raspored">
@@ -218,6 +231,17 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <HistoryImageGroup
+            images={[
+              {
+                src: "/pocetna/manastirski-konak.webp",
+                alt: "Манастирски конак са улазним сводом и бели камени крст са иконом у дворишту манастира Кувеждин",
+                caption: "Манастирски конак",
+                aspectClassName: "aspect-[4/3]",
+              },
+            ]}
+            className="mt-8 grid"
+          />
         </section>
 
         {/* V. Добровољни прилози */}
