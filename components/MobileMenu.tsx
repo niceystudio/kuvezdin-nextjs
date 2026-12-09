@@ -62,6 +62,7 @@ export default function MobileMenu() {
                 { href: "/ispovest", label: "О исповести" },
                 { href: "/psaltir", label: "О псалтиру" },
                 { href: "/post", label: "О посту" },
+                { href: "/molitva", label: "О молитви" },
                 { href: "/istorijat", label: "Историјат" },
                 { href: "/galerija", label: "Галерија" },
                 { href: "/zakon-boziji", label: "Закон Божији" },

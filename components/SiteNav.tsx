@@ -8,6 +8,7 @@ const navItems = [
   { href: "/ispovest", label: "О исповести" },
   { href: "/psaltir", label: "О псалтиру" },
   { href: "/post", label: "О посту" },
+  { href: "/molitva", label: "О молитви" },
   { href: "/istorijat", label: "Историјат" },
   { href: "/galerija", label: "Галерија" },
   { href: "/zakon-boziji", label: "Закон Божији" },
@@ -53,11 +54,11 @@ export default function SiteNav() {
             </a>
 
             {/* Desktop nav */}
-            <div className="hidden items-center gap-1.5 lg:flex xl:gap-3 2xl:gap-4">
+            <div className="hidden items-center gap-1.5 lg:flex xl:gap-2.5 2xl:gap-4">
               {navItems.map((item, i) => {
                 const isActive = pathname === item.href;
                 return (
-                  <span key={item.href} className="flex items-center gap-1.5 xl:gap-3 2xl:gap-4">
+                  <span key={item.href} className="flex items-center gap-1.5 xl:gap-2.5 2xl:gap-4">
                     {i > 0 && <div className="h-3 w-px bg-[#C9A84C]/30" />}
                     <a
                       href={item.href}

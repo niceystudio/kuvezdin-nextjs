@@ -28,6 +28,7 @@ export default function Footer() {
               { label: "О исповести", href: "/ispovest" },
               { label: "О псалтиру", href: "/psaltir" },
               { label: "О посту", href: "/post" },
+              { label: "О молитви", href: "/molitva" },
               { label: "Историјат", href: "/istorijat" },
               { label: "Галерија", href: "/galerija" },
               { label: "Закон Божији", href: "/zakon-boziji" },
