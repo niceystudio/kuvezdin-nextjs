@@ -24,20 +24,20 @@ export default function SiteNav() {
   const logo = (
     <>
       <Image
-        src="/kuvezdin-header-logo.webp"
-        alt="Грб Манастира Кувеждин"
+        src="/kuvezdin-futer-znak.webp"
+        alt="Знак Манастира Кувеждин"
         title="Манастир Кувеждин"
-        width={320}
-        height={314}
+        width={229}
+        height={200}
         fetchPriority="high"
-        className="h-10 w-auto object-contain sm:h-14"
+        className="h-9 w-auto shrink-0 object-contain sm:h-12"
       />
-      <div className="whitespace-nowrap text-[#F5EDD8]">
+      <div className="min-w-0 text-[#F5EDD8] sm:whitespace-nowrap">
         <p className="font-serif text-base leading-tight sm:text-[19px] sm:leading-tight lg:max-xl:text-[17px]">Манастир Кувеждин</p>
         <p className="mt-0.5 text-[9px] tracking-wider text-[#C9A84C] uppercase sm:text-[10px]">
           Српска Православна Црква
-          <span className="lg:max-xl:hidden"> · </span>
-          <span className="lg:max-xl:block">Епархија Сремска</span>
+          <span className="hidden sm:inline lg:max-xl:hidden"> · </span>
+          <span className="block sm:inline lg:max-xl:block">Епархија Сремска</span>
         </p>
       </div>
     </>
@@ -47,9 +47,9 @@ export default function SiteNav() {
     <>
       <nav className="sticky top-0 z-40 border-b border-[#C9A84C]/20 bg-[#4A0E0E]">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex h-16 items-center justify-between gap-6 sm:h-20">
+          <div className="flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
             {/* Logo links to home */}
-            <a href={homeHref} aria-label="Почетна" className="flex shrink-0 items-center gap-3">
+            <a href={homeHref} aria-label="Почетна" className="flex min-w-0 items-center gap-3 lg:shrink-0">
               {logo}
             </a>
 
@@ -85,7 +85,7 @@ export default function SiteNav() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex h-10 w-10 items-center justify-center text-[#F5EDD8] transition-colors hover:text-[#C9A84C] lg:hidden"
+              className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center text-[#F5EDD8] transition-colors hover:text-[#C9A84C] lg:hidden"
               aria-label="Отвори мени"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
