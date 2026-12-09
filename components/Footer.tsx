@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2C0808] border-t border-[#C9A84C]/20 py-8 px-6">
+    <footer className="bg-[#2C0808] border-t border-[#C9A84C]/20 px-6 pt-8 pb-24 sm:pb-8">
       <div className="container mx-auto max-w-6xl">
         <div className="mb-6 flex flex-wrap items-start justify-between gap-8 lg:flex-nowrap lg:items-center">
           <div className="flex shrink-0 items-center gap-3 text-[#F5EDD8]">
