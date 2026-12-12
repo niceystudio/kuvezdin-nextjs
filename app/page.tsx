@@ -69,41 +69,29 @@ export default function Home() {
             <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">I</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Дневни распоред богослужења</h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A] p-6">
-              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Радним данима</p>
-              <div className="space-y-3">
-                <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Света Литургија</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">6:00</span>
-                </div>
-                <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Јелеосвећење - Молитва за здравље</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">9:30</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Вечерња служба</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">16:45</span>
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#FBF7EE] border border-[#C9A84C]/30 border-t-4 border-t-[#C9A84C] p-6">
-              <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-4">Недељом и празницима (црвено слово)</p>
-              <div className="space-y-3">
-                <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Света Литургија</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">9:00</span>
-                </div>
-                <div className="flex justify-between items-baseline pb-3 border-b border-[#6B1A1A]/10">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Јелеосвећења нема</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">-</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-lg md:text-xl text-[#6B1A1A]">Вечерња служба</span>
-                  <span className="text-2xl text-[#6B1A1A] font-serif">16:45</span>
-                </div>
-              </div>
-            </div>
+          <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A]">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-[#6B1A1A]/15">
+                  <th className="p-3 md:p-5 text-left text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal">Служба</th>
+                  <th className="p-3 md:p-5 text-right md:text-center text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal">Радним данима</th>
+                  <th className="p-3 md:p-5 text-right md:text-center text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal bg-[#C9A84C]/10">Недељом и празницима</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { name: "Света Литургија", weekday: "6:00", holiday: "9:00" },
+                  { name: "Јелеосвећење", weekday: "9:30", holiday: "нема" },
+                  { name: "Вечерња служба", weekday: "16:45", holiday: "16:45" },
+                ].map((row, i, all) => (
+                  <tr key={row.name} className={i < all.length - 1 ? "border-b border-[#6B1A1A]/10" : ""}>
+                    <td className="p-3 md:p-5 text-base md:text-lg text-[#6B1A1A]">{row.name}</td>
+                    <td className="p-3 md:p-5 text-right md:text-center text-xl text-[#6B1A1A] font-serif">{row.weekday}</td>
+                    <td className="p-3 md:p-5 text-right md:text-center text-xl text-[#6B1A1A] font-serif bg-[#C9A84C]/10">{row.holiday}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
