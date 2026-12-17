@@ -4,12 +4,12 @@ import SiteNav from "./SiteNav";
 import RussianOrthodoxCross from "./RussianOrthodoxCross";
 import { ButtonAnchor } from "./Button";
 
+const liturgy = [
+  { value: "6:00", note: "Радним данима" },
+  { value: "9:00", note: "Недељом и празницима" },
+];
+
 const quickInfo = [
-  {
-    label: "Света Литургија",
-    value: "6:00",
-    note: "Недељом и празницима у 9:00",
-  },
   {
     label: "Јелеосвећење",
     value: "9:30",
@@ -19,11 +19,6 @@ const quickInfo = [
     label: "Вечерња служба",
     value: "16:45",
     note: "Сваког дана",
-  },
-  {
-    label: "Манастир је отворен",
-    value: "6:00-20:00",
-    note: "Групне посете уз најаву",
   },
 ];
 
@@ -95,13 +90,28 @@ export default function Hero() {
       {/* Quick info: overlaps the bottom of the hero */}
       <section aria-label="Најважније информације" className="relative z-10 px-4 sm:px-6">
         <div className="enter-late mx-auto -mt-28 grid max-w-5xl grid-cols-2 border border-[#C9A84C]/30 bg-[#FBF7EE] shadow-[0_20px_50px_-20px_rgba(44,8,8,0.45)] md:-mt-32 md:grid-cols-4">
+          {/* Liturgy: one title over both times */}
+          <div className="col-span-2 flex flex-col items-center px-4 pt-6 pb-6 text-center md:pt-8 md:pb-8">
+            <p className="font-nav text-[11px] tracking-[0.18em] text-[#8D6A2B] uppercase sm:text-xs">
+              Света Литургија
+            </p>
+            <div className="mt-2 grid w-full grid-cols-2">
+              {liturgy.map((item, i) => (
+                <div
+                  key={item.value}
+                  className={`flex flex-col items-center ${i === 1 ? "border-l border-[#6B1A1A]/10" : ""}`}
+                >
+                  <p className="font-serif text-3xl text-[#6B1A1A] md:text-4xl">{item.value}</p>
+                  <p className="mt-2 text-xs leading-snug text-[#6B5C4C]">{item.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
           {quickInfo.map((item, i) => (
             <div
               key={item.label}
-              className={`flex flex-col items-center px-4 py-6 text-center md:py-8 ${
-                i % 2 === 1 ? "border-l border-[#6B1A1A]/10" : ""
-              } ${i >= 2 ? "border-t border-[#6B1A1A]/10 md:border-t-0" : ""} ${
-                i === 2 ? "md:border-l" : ""
+              className={`flex flex-col items-center border-t border-[#6B1A1A]/10 px-4 py-6 text-center md:border-t-0 md:border-l md:py-8 ${
+                i === 1 ? "border-l" : ""
               }`}
             >
               <p className="font-nav text-[11px] tracking-[0.18em] text-[#8D6A2B] uppercase sm:text-xs">
@@ -112,6 +122,9 @@ export default function Hero() {
             </div>
           ))}
         </div>
+        <p className="mx-auto mt-4 max-w-5xl text-center text-sm text-[#6B5C4C]">
+          Манастир је отворен од 6:00 до 20:00 · Групне посете уз најаву
+        </p>
       </section>
     </>
   );
