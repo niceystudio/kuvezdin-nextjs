@@ -30,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/jeleosvecenje`,
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/psaltir`,
       lastModified,
       changeFrequency: "monthly",

@@ -134,6 +134,10 @@ export default function Home() {
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Света Тајна Јелеосвећења</h2>
           </div>
           <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-6">Манастирска правила за присуствовање на молитви за здравље</p>
+          <p className="mb-6 text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
+            Шта је јелеосвећење и како се користи освећено уље прочитајте на страници{" "}
+            <a href="/jeleosvecenje" className="underline decoration-[#C9A84C] underline-offset-4 transition-colors hover:text-[#8D6A2B]">О јелеосвећењу</a>.
+          </p>
           <div className="mb-6">
             <h3 className="text-xl text-[#6B1A1A] font-serif mb-3">Ко може да присуствује?</h3>
             <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-3">

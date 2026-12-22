@@ -23,15 +23,10 @@ export default function Footer() {
               </p>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 lg:flex-nowrap lg:gap-x-5 xl:gap-x-6">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 lg:justify-end lg:gap-x-5 xl:gap-x-6">
             {[
-              { label: "О исповести", href: "/ispovest" },
-              { label: "О псалтиру", href: "/psaltir" },
-              { label: "О посту", href: "/post" },
-              { label: "О молитви", href: "/molitva" },
               { label: "Историјат", href: "/istorijat" },
               { label: "Галерија", href: "/galerija" },
-              { label: "Закон Божији", href: "/zakon-boziji" },
               { label: "Задужбинарство", href: "/zaduzbinarstvo" },
             ].map(({ label, href }) => (
               <a key={label} href={href} className="font-nav whitespace-nowrap text-[15px] text-[#F5EDD8]/75 transition-colors hover:text-[#C9A84C] md:text-[17px] lg:text-[15px] xl:text-[17px]">{label}</a>
