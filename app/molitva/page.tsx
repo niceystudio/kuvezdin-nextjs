@@ -134,8 +134,11 @@ export default function MolitvaPage() {
                 Потребно је молити се не само тада, када се осећамо расположени
                 за молитву, него молити се и тада, када немамо тежње ни наклоности
                 за молитву, када нас леност, сан, заборав и остало, удаљује од
-                молитве. Ако, не гледајући на све ово тамно збориште препрека,
-                принуђујемо себе и боримо се са собом у молитви, таква молитва
+                молитве. „Када управљаш ум и мисли ка небу“, вели Свети Макарије
+                Велики, „и хоћеш да се сјединиш са Господом, тада велико мноштво
+                злих духова као црни облак надносе се над тобом да би ти спречили
+                пут ка небу“. Ако, не гледајући на све ово тамно збориште
+                препрека, принуђујемо себе и боримо се са собом у молитви, таква молитва
                 узлеће на небо да би стала пред престо Господњи.
               </Paragraph>
               <Paragraph>
@@ -240,8 +243,49 @@ export default function MolitvaPage() {
           </div>
         </section>
 
+        <section className="border-b border-[#6B1A1A]/15 pb-16" id="bolesti-i-nedace">
+          <SectionHeading number="IV">Молитва у болестима и недаћама</SectionHeading>
+
+          <div className="space-y-6">
+            <Paragraph>
+              <strong>Болести и остале несреће наше последица су греха.</strong>{" "}
+              Зато смо дужни молити Господа да нам опрости грехове, да би заједно
+              са тим исцелио нас и од телесних болести и несрећа земаљских. Када
+              Бог пусти глад, рат, кише у невреме, суше, град, земљотресе и
+              остало, то долази од <strong>греха народа.</strong>
+            </Paragraph>
+            <Paragraph>
+              <strong>Зато узрок свих зала лежи у нама самима.</strong>
+            </Paragraph>
+
+            <blockquote className="border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-5 font-serif text-xl leading-9 text-[#6B1A1A] md:text-2xl md:leading-10">
+              <p>
+                <strong>
+                  <em>Мучи ли се ко међу вама, нека се моли Богу</em>
+                </strong>{" "}
+                <span className="whitespace-nowrap text-lg md:text-xl">(Јаковљ. 5, 13).</span>
+              </p>
+            </blockquote>
+
+            <Paragraph>
+              Зато за човека у тузи нема бољега утешитеља од молитве. Када
+              разговор са другим ублажава и разгони жалост, утолико више то ће се
+              постићи у разговору са самим Творцем, правим утешитељем душе.
+            </Paragraph>
+
+            <div className="border border-[#C9A84C]/40 bg-[#FBF7EE] px-6 py-8 text-center">
+              <p className="font-serif text-lg leading-8 text-[#6B1A1A]">
+                Треба се често вежбати у умној молитви:
+              </p>
+              <p className="mt-3 font-serif text-2xl leading-9 font-semibold text-[#6B1A1A] italic md:text-3xl md:leading-10">
+                Господе Исусе Христе, Сине Божији, помилуј ме грешног!
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="pb-4" id="tokom-godine">
-          <SectionHeading number="IV">
+          <SectionHeading number="V">
             Које молитве и када у току године читати
           </SectionHeading>
           <p className="-mt-4 mb-8 text-[10px] tracking-wider text-[#6B5C4C] uppercase">
