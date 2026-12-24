@@ -37,6 +37,40 @@ const visitInfo = [
   },
 ];
 
+type ServiceTime = { name: string; weekday: string; holiday: string };
+
+const liturgyTimes: ServiceTime[] = [
+  { name: "Света Литургија", weekday: "6:00", holiday: "9:00" },
+  { name: "Вечерња служба", weekday: "16:45", holiday: "16:45" },
+];
+
+function ScheduleTable({ rows }: { rows: ServiceTime[] }) {
+  const head = "p-3 md:p-5 text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal";
+  const time = "p-3 md:p-5 text-right md:text-center text-xl text-[#6B1A1A] font-serif";
+  return (
+    <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A]">
+      <table className="w-full">
+        <thead>
+          <tr className="border-b border-[#6B1A1A]/15">
+            <th scope="col" className={`${head} text-left`}>Служба</th>
+            <th scope="col" className={`${head} text-right md:text-center`}>Радним данима</th>
+            <th scope="col" className={`${head} text-right md:text-center bg-[#C9A84C]/10`}>Недељом и празницима</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#6B1A1A]/10">
+          {rows.map((row) => (
+            <tr key={row.name}>
+              <th scope="row" className="p-3 md:p-5 text-left font-normal text-base md:text-lg text-[#6B1A1A]">{row.name}</th>
+              <td className={time}>{row.weekday}</td>
+              <td className={`${time} bg-[#C9A84C]/10`}>{row.holiday}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -63,42 +97,10 @@ export default function Home() {
           className="mt-12 grid"
         />
 
-        {/* I. Дневни распоред богослужења */}
-        <section className="mt-16 pb-16 border-b border-[#6B1A1A]/15" id="raspored">
+        {/* I. Света Литургија */}
+        <section className="mt-16 pb-16 border-b border-[#6B1A1A]/15" id="liturgija">
           <div className="flex items-baseline gap-4 mb-8">
             <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">I</span>
-            <h2 className="text-4xl text-[#6B1A1A] font-serif">Дневни распоред богослужења</h2>
-          </div>
-          <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 border-t-4 border-t-[#6B1A1A]">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-[#6B1A1A]/15">
-                  <th className="p-3 md:p-5 text-left text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal">Служба</th>
-                  <th className="p-3 md:p-5 text-right md:text-center text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal">Радним данима</th>
-                  <th className="p-3 md:p-5 text-right md:text-center text-[11px] text-[#6B5C4C] tracking-wider uppercase font-normal bg-[#C9A84C]/10">Недељом и празницима</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { name: "Света Литургија", weekday: "6:00", holiday: "9:00" },
-                  { name: "Јелеосвећење", weekday: "9:30", holiday: "нема" },
-                  { name: "Вечерња служба", weekday: "16:45", holiday: "16:45" },
-                ].map((row, i, all) => (
-                  <tr key={row.name} className={i < all.length - 1 ? "border-b border-[#6B1A1A]/10" : ""}>
-                    <td className="p-3 md:p-5 text-base md:text-lg text-[#6B1A1A]">{row.name}</td>
-                    <td className="p-3 md:p-5 text-right md:text-center text-xl text-[#6B1A1A] font-serif">{row.weekday}</td>
-                    <td className="p-3 md:p-5 text-right md:text-center text-xl text-[#6B1A1A] font-serif bg-[#C9A84C]/10">{row.holiday}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* II. Света Литургија */}
-        <section className="pb-16 border-b border-[#6B1A1A]/15" id="liturgija">
-          <div className="flex items-baseline gap-4 mb-8 mt-12">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">II</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Света Литургија</h2>
           </div>
           <div className="mb-6">
@@ -121,23 +123,23 @@ export default function Home() {
                 <strong className="text-[#6B1A1A]">Упокојених</strong> - уколико су имали православно опело. Не примамо на молитву имена особа које нису биле православно крштене, самоубица, нити особа кремираних по сопственој вољи. Помињање траје минимум 40 дана на проскомидији и парастосу.
               </li>
             </ul>
+          </div>
+          <div id="raspored">
+            <h3 className="text-xl text-[#6B1A1A] font-serif mb-4">Распоред богослужења</h3>
+            <ScheduleTable rows={liturgyTimes} />
             <div className="mt-4 p-3 bg-[#6B1A1A]/5 border-l-4 border-[#6B1A1A] text-sm text-[#6B1A1A]">
               Ценовник не постоји - можете оставити добровољни прилог.
             </div>
           </div>
         </section>
 
-        {/* III. Света Тајна Јелеосвећења */}
+        {/* II. Света Тајна Јелеосвећења */}
         <section className="pb-16 border-b border-[#6B1A1A]/15" id="jeleoskvecenje">
           <div className="flex items-baseline gap-4 mb-8 mt-12">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">III</span>
+            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">II</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Света Тајна Јелеосвећења</h2>
           </div>
           <p className="text-[11px] text-[#6B5C4C] tracking-wider uppercase mb-6">Манастирска правила за присуствовање на молитви за здравље</p>
-          <p className="mb-6 text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
-            Шта је јелеосвећење и како се користи освећено уље прочитајте на страници{" "}
-            <a href="/jeleosvecenje" className="underline decoration-[#C9A84C] underline-offset-4 transition-colors hover:text-[#8D6A2B]">О јелеосвећењу</a>.
-          </p>
           <div className="mb-6">
             <h3 className="text-xl text-[#6B1A1A] font-serif mb-3">Ко може да присуствује?</h3>
             <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-3">
@@ -176,8 +178,18 @@ export default function Home() {
               Уколико желите да у манастиру Кувеждин добијате духовну помоћ, поред наведеног поретка поста треба да читате јутарње и вечерње молитве из молитвеника и Псалтир. Супружници треба да ступе у православни брак уколико нису црквено венчани. Духовник манастира исповеда православне вернике по завршетку Свете тајне јелеосвећења.
             </p>
           </div>
-          <div className="bg-[#F2EDE3] border border-[#C9A84C]/30 p-6">
-            <p className="text-[11px] text-[#6B1A1A] tracking-wider uppercase mb-3">Распоред служења Јелеосвећења у току године</p>
+          <div className="bg-[#F2EDE3] border border-[#C9A84C]/30 border-t-4 border-t-[#C9A84C] p-6">
+            <h3 className="text-[11px] text-[#6B1A1A] tracking-wider uppercase text-center">Распоред служења Јелеосвећења у току године</h3>
+            <dl className="my-6 grid grid-cols-2 divide-x divide-[#6B1A1A]/15 border-b border-[#6B1A1A]/15 pb-6 text-center">
+              <div className="flex flex-col-reverse justify-end px-2">
+                <dt className="mt-2 text-sm leading-snug text-[#6B5C4C]">Радним данима</dt>
+                <dd className="font-serif text-3xl text-[#6B1A1A] md:text-4xl">9:30</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end px-2">
+                <dt className="mt-2 text-sm leading-snug text-[#6B5C4C]">Недељом и празницима</dt>
+                <dd className="font-serif text-3xl text-[#6B1A1A]/60 md:text-4xl">нема</dd>
+              </div>
+            </dl>
             <p className="text-lg md:text-xl text-[#6B1A1A] leading-relaxed mb-3">Света тајна јелеосвећења служи се радним данима у току целе године, осим:</p>
             <ul className="space-y-2">
               <li className="pl-6 relative text-lg md:text-xl text-[#6B1A1A] leading-relaxed border-b border-[#6B1A1A]/8 pb-2">
@@ -194,12 +206,16 @@ export default function Home() {
               </li>
             </ul>
           </div>
+          <p className="mt-6 text-lg md:text-xl text-[#6B1A1A] leading-relaxed">
+            Шта је јелеосвећење и како се користи освећено уље прочитајте на страници{" "}
+            <a href="/jeleosvecenje" className="underline decoration-[#C9A84C] underline-offset-4 transition-colors hover:text-[#8D6A2B]">О јелеосвећењу</a>.
+          </p>
         </section>
 
-        {/* IV. Групне посете и коначење */}
+        {/* III. Групне посете и коначење */}
         <section className="pb-16 border-b border-[#6B1A1A]/15" id="posete">
           <div className="flex items-baseline gap-4 mb-8 mt-12">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">IV</span>
+            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">III</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Групне посете и коначење</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
@@ -236,10 +252,10 @@ export default function Home() {
           />
         </section>
 
-        {/* V. Добровољни прилози */}
+        {/* IV. Добровољни прилози */}
         <section className="pb-16 border-b border-[#6B1A1A]/15" id="zaduzbinastvo">
           <div className="flex items-baseline gap-4 mb-8 mt-12">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">V</span>
+            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">IV</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Добровољни прилози</h2>
           </div>
           <div className="grid gap-8 border border-[#6B1A1A]/15 bg-[#E8DCC8] p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
@@ -254,10 +270,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* VI. Како доћи */}
+        {/* V. Како доћи */}
         <section className="mt-16 pb-16" id="mapa">
           <div className="flex items-baseline gap-4 mb-8">
-            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">VII</span>
+            <span className="text-5xl text-[#C9A84C]/50 font-serif leading-none">V</span>
             <h2 className="text-4xl text-[#6B1A1A] font-serif">Како доћи до манастира</h2>
           </div>
           <div className="bg-[#FBF7EE] border border-[#6B1A1A]/10 p-4 md:p-6">
