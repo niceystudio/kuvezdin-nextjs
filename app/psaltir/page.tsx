@@ -93,7 +93,7 @@ const sadrzaj = [
     text: "Приликом читања псалтира у свом дому, добро је имати упаљену свећу или кандило.",
   },
   {
-    type: "pasus",
+    type: "serafim",
     text: "Преподобни Серафим Саровски саветује да се псалми читају наглас или шапатом, да би и ум и уши пазили на изговорене речи. Приликом читања може се седети.",
   },
   {
@@ -164,6 +164,26 @@ const faqJsonLd = {
   })),
 };
 
+function Portret({
+  src,
+  alt,
+  width,
+  height,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+}) {
+  return (
+    <div className={`mx-auto w-full border border-[#C9A84C]/40 bg-[#FBF7EE] p-2 ${className}`}>
+      <Image src={src} alt={alt} width={width} height={height} sizes="220px" className="h-auto w-full" />
+    </div>
+  );
+}
+
 export default function PsaltirPage() {
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -210,7 +230,14 @@ export default function PsaltirPage() {
             <div className="mx-auto max-w-[30ch] font-serif text-[1.3rem] leading-[2.35rem] text-[#6B1A1A] text-pretty md:max-w-[34ch] md:text-[1.75rem] md:leading-[3.1rem]">
               <p>{uvodniCitat.join(" ")}</p>
             </div>
-            <div className="mt-8 flex items-center justify-center gap-3">
+            <Portret
+              src="/psaltir/sveti-atanasije-veliki.webp"
+              alt="Икона Светог Атанасија Великог са свитком у рукама"
+              width={600}
+              height={793}
+              className="mt-8 max-w-[220px]"
+            />
+            <div className="mt-5 flex items-center justify-center gap-3">
               <div className="h-px w-8 bg-[#C9A84C]/40" />
               <p className="text-sm tracking-[0.18em] text-[#8D6A2B] uppercase">
               свети Атанасије Велики
@@ -251,6 +278,26 @@ export default function PsaltirPage() {
                 );
               }
 
+              if (item.type === "serafim") {
+                return (
+                  <div
+                    key={index}
+                    className="grid gap-6 py-3 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-8"
+                  >
+                    <Portret
+                      src="/psaltir/sveti-serafim-sarovski.webp"
+                      alt="Икона Преподобног Серафима Саровског са бројаницом"
+                      width={480}
+                      height={600}
+                      className="max-w-[180px]"
+                    />
+                    <p className="text-lg md:text-xl leading-relaxed text-[#6B1A1A]">
+                      {item.text}
+                    </p>
+                  </div>
+                );
+              }
+
               if (item.type === "naslov") {
                 return (
                   <h2
@@ -281,11 +328,20 @@ export default function PsaltirPage() {
             })}
           </div>
 
-          <blockquote className="mt-10 border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 text-lg md:text-xl leading-relaxed text-[#6B1A1A] italic">
-            Не треба се бринути и узнемиравати уколико смисао псалама није
-            јасан. Светитељ Варсануфије Оптински о томе говори овако:{" "}
-            &quot;Ти не разумеш али бесови разумеју и беже&quot;.
-          </blockquote>
+          <div className="mt-10 grid gap-6 border-l-4 border-[#C9A84C] bg-[#FBF7EE] px-6 py-6 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-8">
+            <Portret
+              src="/psaltir/sveti-varsanufije-optinski.webp"
+              alt="Фотографија Светог Варсануфија Оптинског"
+              width={480}
+              height={600}
+              className="max-w-[180px]"
+            />
+            <blockquote className="text-lg md:text-xl leading-relaxed text-[#6B1A1A] italic">
+              Не треба се бринути и узнемиравати уколико смисао псалама није
+              јасан. Светитељ Варсануфије Оптински о томе говори овако:{" "}
+              &quot;Ти не разумеш али бесови разумеју и беже&quot;.
+            </blockquote>
+          </div>
         </section>
 
         <section className="pb-16" id="novoupokojeni">
