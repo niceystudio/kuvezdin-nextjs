@@ -7,15 +7,16 @@ import ZoomableImage from "./ZoomableImage";
 import Footer from "@/components/Footer";
 import PdfDownloadButton from "@/components/PdfDownloadButton";
 import { ButtonAnchor } from "@/components/Button";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "O ispovesti | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Ispovest i pokajanje: priprema i mitarstva | Manastir Kuveždin",
   description:
     "O Svetoj tajni ispovesti, mitarstvima i duhovnoj pripremi za pokajanje. Pomoćnik za ispovest i pouka za vernike manastira Kuveždin.",
-  alternates: {
-    canonical: "/ispovest",
-  },
-};
+  path: "/ispovest",
+  image: "mitarstva.jpg",
+  imageAlt: "Приказ двадесет митарстава",
+});
 
 export default function IspovesPage() {
   return (

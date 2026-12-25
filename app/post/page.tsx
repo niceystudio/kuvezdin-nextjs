@@ -2,15 +2,16 @@ import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "O postu | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Post u pravoslavlju: smisao i važnost | Manastir Kuveždin",
   description:
     "Smisao i važnost posta u Pravoslavnoj crkvi, kanoni o postu i reči svetih otaca o uzdržanju u postu i prazničnim danima. Stranica manastira Kuveždin.",
-  alternates: {
-    canonical: "/post",
-  },
-};
+  path: "/post",
+  image: "hram-svetog-save.jpg",
+  imageAlt: "Храм Светог Саве у манастиру Кувеждин",
+});
 
 function SectionHeading({ number, children }: { number: string; children: React.ReactNode }) {
   return (

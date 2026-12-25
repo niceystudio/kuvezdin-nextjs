@@ -3,15 +3,16 @@ import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "O molitvi | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "O molitvi: kako se pravilno krstiti i moliti | Manastir Kuveždin",
   description:
     "Slovo o molitvi Patrijarha srpskog Pavla: neprestana molitva, pravilno krsno znamenje i zajednička molitva, uz smernice koje molitve i kada čitati tokom godine.",
-  alternates: {
-    canonical: "/molitva",
-  },
-};
+  path: "/molitva",
+  image: "hram-svetog-save.jpg",
+  imageAlt: "Храм Светог Саве у манастиру Кувеждин",
+});
 
 const kratkeMolitve = [
   {

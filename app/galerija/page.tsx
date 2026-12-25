@@ -5,15 +5,17 @@ import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Galerija | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Fotografije manastira Kuveždin kroz istoriju | Galerija",
   description:
     "Fotografije manastira Kuveždin kroz različita istorijska razdoblja, od starih snimaka do savremenog izgleda manastira.",
-  alternates: {
-    canonical: "/galerija",
-  },
-};
+  path: "/galerija",
+  image: "hram-svetog-save.jpg",
+  imageAlt: "Храм Светог Саве у манастиру Кувеждин",
+  type: "website",
+});
 
 // eyebrow: the period (years); title: what the period was about.
 const galleryPeriods = [

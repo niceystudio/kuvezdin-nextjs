@@ -118,7 +118,7 @@ const jsonLd = {
       inLanguage: "sr",
       mainEntityOfPage: pageUrl,
       datePublished: "2026-12-22",
-      dateModified: "2026-12-22",
+      dateModified: "2026-12-24",
       image: [
         `${siteUrl}/jeleosvecenje/jeleosvecenje-og.jpg`,
         `${siteUrl}/jeleosvecenje/jelej-i-sedam-sveca.webp`,

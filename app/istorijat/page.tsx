@@ -14,15 +14,16 @@ import {
   StoryMobileBar,
   type StoryChapter,
 } from "@/components/HistoryStory";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Istorija manastira | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Istorija manastira Kuveždin od 1520. godine do danas",
   description:
     "Istorija manastira Kuveždin od osnivanja u 16. veku, preko stradanja i obnove, do savremenog života ove fruškogorske svetinje.",
-  alternates: {
-    canonical: "/istorijat",
-  },
-};
+  path: "/istorijat",
+  image: "gravira-1840.jpg",
+  imageAlt: "Гравира манастира Кувеждин из 1840. године",
+});
 
 type Paragraph =
   | { type: "paragraph"; text: string }

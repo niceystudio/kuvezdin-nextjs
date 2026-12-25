@@ -9,15 +9,16 @@ import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
 import PdfDownloadButton from "@/components/PdfDownloadButton";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Zakon Božiji | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Zakon Božiji: knjiga za porodicu i školu | Manastir Kuveždin",
   description:
     "Predgovor, sadržaj i fotografije knjige Zakon Božiji, uz mogućnost preuzimanja. Duhovno i poučno štivo na sajtu manastira Kuveždin.",
-  alternates: {
-    canonical: "/zakon-boziji",
-  },
-};
+  path: "/zakon-boziji",
+  image: "zakon-boziji.jpg",
+  imageAlt: "Отворена књига Закон Божији",
+});
 
 type ContentBlock =
   | { type: "heading"; text: string }

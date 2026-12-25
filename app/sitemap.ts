@@ -1,55 +1,54 @@
 import type { MetadataRoute } from "next";
 
 const baseUrl = "https://manastirkuvezdin.rs";
-const lastModified = new Date("2026-05-05");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/galerija`,
-      lastModified,
+      lastModified: new Date("2026-12-08"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/istorijat`,
-      lastModified,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/ispovest`,
-      lastModified,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/jeleosvecenje`,
-      lastModified: new Date("2026-12-22"),
+      lastModified: new Date("2026-12-24"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/psaltir`,
-      lastModified,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/post`,
-      lastModified,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/molitva`,
-      lastModified,
+      lastModified: new Date("2026-12-24"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -61,13 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/zakon-boziji`,
-      lastModified,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/zaduzbinarstvo`,
-      lastModified,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

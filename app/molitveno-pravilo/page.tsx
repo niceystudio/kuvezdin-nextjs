@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "O molitvenom pravilu | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Molitveno pravilo: koje molitve i kada čitati | Manastir Kuveždin",
   description:
     "Šta je lično molitveno pravilo, koje molitve i kada čitati u toku godine i kako se pripremiti za Sveto Pričešće. Pouke Svetog Ignjatija Brjančaninova i Svetog Teofana Zatvornika.",
-  alternates: {
-    canonical: "/molitveno-pravilo",
-  },
-};
+  path: "/molitveno-pravilo",
+  image: "hram-svetog-save.jpg",
+  imageAlt: "Храм Светог Саве у манастиру Кувеждин",
+});
 
 const linkClass =
   "underline decoration-[#C9A84C] underline-offset-4 transition-colors hover:text-[#8D6A2B]";

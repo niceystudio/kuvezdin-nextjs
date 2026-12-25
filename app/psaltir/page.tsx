@@ -6,15 +6,16 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
 import PdfDownloadButton from "@/components/PdfDownloadButton";
 import { ButtonAnchor } from "@/components/Button";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "O Psaltiru | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Kako se čita Psaltir: uputstvo i pitanja | Manastir Kuveždin",
   description:
     "Uputstvo za čitanje Psaltira, molitvena praksa i čitanje za zdravlje i pokoj. Stranica manastira Kuveždin sa praktičnim smernicama.",
-  alternates: {
-    canonical: "/psaltir",
-  },
-};
+  path: "/psaltir",
+  image: "hram-svetog-save.jpg",
+  imageAlt: "Храм Светог Саве у манастиру Кувеждин",
+});
 
 const uvodniCitat = [
   "Ако желиш да се кајеш и исповедаш, или те је снашла нека патња и искушења, уколико те прогоне,",

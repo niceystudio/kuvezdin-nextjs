@@ -5,15 +5,17 @@ import SiteNav from "@/components/SiteNav";
 import RussianOrthodoxCross from "@/components/RussianOrthodoxCross";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Zadužbinarstvo | Manastir Kuveždin",
+export const metadata = pageMetadata({
+  title: "Zadužbinarstvo i prilozi za obnovu | Manastir Kuveždin",
   description:
     "Podržite obnovu manastira Kuveždin dobrovoljnim prilogom. Informacije o zadužbinarstvu, donacijama i načinima pomoći.",
-  alternates: {
-    canonical: "/zaduzbinarstvo",
-  },
-};
+  path: "/zaduzbinarstvo",
+  image: "manastirski-konak.jpg",
+  imageAlt: "Конак и камени крст у дворишту манастира Кувеждин",
+  type: "website",
+});
 
 type ContentBlock =
   | { type: "heading"; text: string }

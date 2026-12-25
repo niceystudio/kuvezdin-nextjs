@@ -3,14 +3,76 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import DonationActions from "@/components/DonationActions";
 import HistoryImageGroup from "@/components/HistoryImageGroup";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 
-export const metadata = {
-  title: "Manastir Kuveždin | Raspored bogosluženja, istorijat, galerija",
+export const metadata = pageMetadata({
+  title: "Manastir Kuveždin, Fruška gora | Raspored bogosluženja",
   description:
     "Saznajte kada su službe u manastiru Kuveždin, upoznajte njegovu istoriju, pogledajte fotografije i informišite se kako možete podržati obnovu.",
-  alternates: {
-    canonical: "/",
-  },
+  path: "/",
+  image: "manastir-kuvezdin.jpg",
+  imageAlt: "Поглед на манастир Кувеждин на Фрушкој гори",
+  type: "website",
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Church", "Organization"],
+      "@id": `${siteUrl}/#manastir`,
+      name: "Манастир Кувеждин",
+      alternateName: ["Manastir Kuveždin", "Kuveždin Monastery"],
+      description:
+        "Манастир Српске православне цркве на Фрушкој гори, посвећен Светом Сави, у Епархији сремској.",
+      url: siteUrl,
+      logo: `${siteUrl}/kuvezdin-grb-ikonica.png`,
+      image: [
+        `${siteUrl}/og/manastir-kuvezdin.jpg`,
+        `${siteUrl}/og/hram-svetog-save.jpg`,
+      ],
+      foundingDate: "1520",
+      founder: { "@type": "Person", name: "Свети кнез Стефан Штиљановић" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Фрушкогорска 84",
+        addressLocality: "Дивош",
+        postalCode: "22232",
+        addressCountry: "RS",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "06:00",
+        closes: "20:00",
+      },
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Епархија сремска",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "Српска православна црква",
+        },
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Манастир Кувеждин",
+      alternateName: "Manastir Kuveždin",
+      url: siteUrl,
+      inLanguage: "sr",
+      publisher: { "@id": `${siteUrl}/#manastir` },
+    },
+  ],
 };
 
 const visitInfo = [
@@ -74,6 +136,12 @@ function ScheduleTable({ rows }: { rows: ServiceTime[] }) {
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero />
 
       <main className="container mx-auto max-w-[800px] px-6 py-16">
