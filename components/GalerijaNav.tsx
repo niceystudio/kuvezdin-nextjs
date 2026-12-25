@@ -11,6 +11,7 @@ const navItems = [
   { href: "/psaltir", label: "О псалтиру" },
   { href: "/post", label: "О посту" },
   { href: "/molitva", label: "О молитви" },
+  { href: "/molitveno-pravilo", label: "О молитвеном правилу" },
   { href: "/istorijat", label: "Историјат" },
   { href: "/galerija", label: "Галерија" },
   { href: "/zakon-boziji", label: "Закон Божији" },

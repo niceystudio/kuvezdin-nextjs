@@ -11,6 +11,7 @@ const adviceItems = [
   { href: "/ispovest", label: "О исповести" },
   { href: "/jeleosvecenje", label: "О јелеосвећењу" },
   { href: "/molitva", label: "О молитви" },
+  { href: "/molitveno-pravilo", label: "О молитвеном правилу" },
   { href: "/psaltir", label: "О псалтиру" },
 ];
 
