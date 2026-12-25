@@ -124,12 +124,12 @@ export default function Home() {
               </li>
             </ul>
           </div>
+          <div className="mb-8 p-3 bg-[#6B1A1A]/5 border-l-4 border-[#6B1A1A] text-sm text-[#6B1A1A]">
+            Ценовник не постоји - можете оставити добровољни прилог.
+          </div>
           <div id="raspored">
             <h3 className="text-xl text-[#6B1A1A] font-serif mb-4">Распоред богослужења</h3>
             <ScheduleTable rows={liturgyTimes} />
-            <div className="mt-4 p-3 bg-[#6B1A1A]/5 border-l-4 border-[#6B1A1A] text-sm text-[#6B1A1A]">
-              Ценовник не постоји - можете оставити добровољни прилог.
-            </div>
           </div>
         </section>
 
